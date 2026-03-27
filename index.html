@@ -1,0 +1,4112 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Candidature MCF · IAE Tours · CNU 06</title>
+<style>
+:root{
+  --bg:#f5f5f7;
+  --bg-2:#eef1f5;
+  --surface:rgba(255,255,255,.84);
+  --surface-strong:#ffffff;
+  --text:#121417;
+  --muted:#667085;
+  --line:rgba(18,20,23,.08);
+  --line-strong:rgba(18,20,23,.14);
+  --accent:#111827;
+  --accent-soft:rgba(17,24,39,.06);
+  --shadow:0 18px 60px rgba(15,23,42,.08);
+  --shadow-soft:0 8px 30px rgba(15,23,42,.05);
+  --radius-xl:32px;
+  --radius-lg:24px;
+  --radius-md:18px;
+  --max:1440px;
+  --sidebar:260px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+  color:var(--text);
+  line-height:1.65;
+  background:
+    radial-gradient(circle at top left, rgba(17,24,39,.08), transparent 24%),
+    radial-gradient(circle at 88% 8%, rgba(59,130,246,.05), transparent 18%),
+    linear-gradient(180deg, #f7f7f8 0%, #f2f4f7 100%);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.app{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:28px;
+  display:grid;
+  grid-template-columns:var(--sidebar) minmax(0,1fr);
+  gap:28px;
+  align-items:start;
+}
+.sidebar{
+  position:sticky; top:28px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.74);
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:20px 18px;
+  box-shadow:var(--shadow);
+}
+.brand{
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+.brand-mark{
+  width:14px;height:14px;border-radius:999px;
+  background:linear-gradient(135deg,#111827,#6b7280);
+  box-shadow:0 0 0 8px rgba(17,24,39,.06);
+}
+.brand h1{
+  font-size:1rem;line-height:1.1;margin:0;font-weight:700;
+}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.84rem}
+.nav-title{
+  margin:18px 8px 10px;
+  color:var(--muted);
+  font-size:.78rem;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+.nav-list{display:grid;gap:8px}
+.nav-link{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;
+  padding:11px 12px;border-radius:14px;
+  color:var(--muted);
+  transition:.18s ease;
+}
+.nav-link:hover,.nav-link.active{
+  background:var(--accent-soft);
+  color:var(--text);
+}
+.nav-link .num{
+  font-size:.78rem;
+  color:#98a2b3;
+}
+.sidebar-note{
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:.88rem;
+}
+.main{display:grid;gap:24px}
+.hero{
+  position:relative; overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,255,255,.88));
+  border:1px solid var(--line);
+  border-radius:36px;
+  padding:38px;
+  box-shadow:var(--shadow);
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  right:-80px; top:-80px;
+  width:280px; height:280px; border-radius:999px;
+  background:radial-gradient(circle, rgba(17,24,39,.08), transparent 62%);
+  pointer-events:none;
+}
+.hero-top{
+  display:grid;
+  grid-template-columns:minmax(290px,360px) minmax(0,1fr);
+  gap:34px;
+  margin-bottom:18px;
+  align-items:center;
+}
+.hero-top .eyebrow:first-child{justify-self:start;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:9px 14px; border-radius:999px;
+  background:var(--accent-soft); color:var(--muted);
+  font-size:.93rem; margin-bottom:0;
+  white-space:nowrap;
+  flex:0 0 auto;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(290px,360px) minmax(0,1fr);
+  gap:34px;
+  align-items:start;
+}
+.hero h2{
+  margin:0;
+  font-size:clamp(2.2rem,4.3vw,4.9rem);
+  line-height:1.02;
+  letter-spacing:-.05em;
+}
+.hero .doc-title{display:none}
+.eyebrow-secondary{
+  color:var(--muted);
+  background:var(--accent-soft);
+  white-space:nowrap;
+  flex:0 0 auto;
+  justify-self:start;
+  margin-left:0;
+}
+
+.role-stack{display:grid;gap:10px;margin:22px 0 22px}
+.role-pill{
+  display:inline-flex;align-items:center;
+  width:fit-content;
+  padding:10px 14px;border-radius:999px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.84);
+  font-size:.94rem;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(220px,1fr));
+  gap:16px;
+  margin:24px auto 0;
+  max-width:760px;
+  justify-content:center;
+}
+
+.stat{
+  border:1px solid rgba(148,163,184,.22);
+  background:linear-gradient(180deg,#ffffff 0%, #f8fafc 100%);
+  border-radius:24px;
+  padding:24px 18px;
+  text-align:center;
+  box-shadow:0 12px 28px rgba(15,23,42,.06);
+}
+
+.stat .value{
+  font-size:2rem;
+  font-weight:800;
+  letter-spacing:-.05em;
+  line-height:1;
+}
+
+.stat .label{
+  font-size:.96rem;
+  color:var(--muted);
+  margin-top:10px;
+  line-height:1.45;
+}
+
+.profile-card{
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.78);
+  border-radius:28px;
+  padding:24px;
+  box-shadow:0 14px 34px rgba(15,23,42,.06);
+}
+.profile-top{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  margin-bottom:16px
+}
+.portrait{
+  width:150px;
+  height:186px;
+  border-radius:24px;
+  overflow:hidden;
+  flex:0 0 auto;
+  box-shadow:0 18px 30px rgba(17,24,39,.12);
+  margin-inline:auto
+}
+.profile-name{font-size:1.45rem;font-weight:750;letter-spacing:-.03em;margin:0}
+.profile-role{color:var(--muted);font-size:.95rem;margin-top:2px}
+.contact-heading{
+  margin:14px 0 10px;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-main{padding-top:6px}
+.hero-main h2{
+  margin:0;
+  font-size:clamp(2.8rem,5.2vw,4.25rem);
+  letter-spacing:-.06em;
+}
+.hero-summary-heading{
+  margin:0 0 12px;
+  font-size:.82rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.hero-summary{
+  max-width:760px;
+  margin-top:30px;
+  padding:24px 26px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:rgba(255,255,255,.78);
+  box-shadow:0 10px 26px rgba(15,23,42,.05);
+}
+.hero-summary p{
+  margin:0;
+  font-size:1rem;
+  line-height:1.78;
+  color:var(--ink-soft);
+  text-align:justify;
+  text-justify:inter-word;
+}
+
+.contact-list{display:grid;gap:10px;margin:18px 0 18px}
+.contact-item{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:16px;
+  padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;
+}
+.contact-item span{font-size:.82rem;color:var(--muted);display:block}
+.contact-item strong{font-size:.96rem;word-break:break-word}
+.skill-groups{display:grid;gap:10px}
+.skill-box{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;
+}
+.skill-box .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+.section-panel{
+  border:1px solid var(--line);
+  background:linear-gradient(180deg, rgba(255,255,255,.94), rgba(255,255,255,.84));
+  border-radius:32px;
+  box-shadow:var(--shadow-soft);
+  padding:30px;
+  display:grid;gap:22px;
+}
+.section-head{
+  display:flex;align-items:end;justify-content:space-between;gap:16px;
+  padding-bottom:16px;border-bottom:1px solid var(--line);
+}
+.section-kicker{
+  color:var(--muted);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.section-head h2{
+  margin:6px 0 0;
+  font-size:clamp(1.5rem,2.3vw,2.2rem);
+  line-height:1.08;letter-spacing:-.03em;
+}
+.section-intro{
+  background:rgba(17,24,39,.03);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:20px 22px;
+}
+.cards-grid{display:grid;gap:18px}
+.cards-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.content-card{
+  border:1px solid var(--line);
+  background:var(--surface-strong);
+  border-radius:24px;
+  padding:22px;
+  box-shadow:0 4px 16px rgba(15,23,42,.03);
+}
+.content-card.project-card .card-body{
+  display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:start;
+}
+.year-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:64px;padding:16px 12px;text-align:center;
+  border-radius:18px;background:var(--accent-soft);font-weight:700;letter-spacing:-.02em;
+}
+.card-head{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.card-subtitle{
+  color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+}
+.card-title{
+  margin:0;
+  font-size:1.22rem;line-height:1.2;letter-spacing:-.025em;
+}
+.institution{
+  margin:0 0 14px;
+  color:var(--muted);
+  font-weight:600;
+}
+.card-body p{margin:.78em 0}
+.card-body ul,.card-body ol{margin:.7em 0;padding-left:1.25em}
+.card-body li{margin:.35em 0}
+.card-body a{
+  color:#0f4c81;text-decoration:none;border-bottom:1px solid rgba(15,76,129,.22)
+}
+.card-body a:hover{border-bottom-color:rgba(15,76,129,.6)}
+.table-wrap{
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:#fff;
+}
+.compact-formation-wrap table{
+  min-width:0;
+}
+.compact-formation-wrap th,
+.compact-formation-wrap td{
+  padding:11px 14px;
+}
+.compact-formation-wrap td p{
+  margin:.42em 0;
+}
+.compact-formation-wrap td ul,
+.compact-formation-wrap td ol{
+  margin:.45em 0;
+}
+.compact-formation-wrap td li{
+  margin:.2em 0;
+}
+
+.compact-professional-wrap table{
+  min-width:0;
+}
+.compact-professional-wrap th,
+.compact-professional-wrap td{
+  padding:11px 14px;
+}
+.compact-professional-wrap td p{
+  margin:.42em 0;
+}
+.compact-professional-wrap td ul,
+.compact-professional-wrap td ol{
+  margin:.45em 0;
+}
+.compact-professional-wrap td li{
+  margin:.2em 0;
+}
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  min-width:620px;
+}
+th,td{
+  padding:15px 16px;
+  vertical-align:top;
+  border-bottom:1px solid var(--line);
+}
+thead th{
+  position:sticky;top:0;
+  background:#f8fafc;
+  color:#334155;
+  font-weight:700;
+  text-align:left;
+  z-index:1;
+}
+tbody tr:nth-child(even) td{background:rgba(248,250,252,.55)}
+tbody tr:last-child td{border-bottom:none}
+th:first-child, td:first-child{border-left:none}
+.rich-text p:first-child{margin-top:0}
+.rich-text p:last-child{margin-bottom:0}
+.actions{
+  display:flex;gap:12px;flex-wrap:wrap;margin-top:18px
+}
+.action-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 15px;border-radius:14px;border:1px solid var(--line-strong);
+  background:#fff; cursor:pointer; font:inherit; color:var(--text);
+}
+.action-btn.primary{
+  background:var(--accent); color:#fff; border-color:transparent;
+}
+.print-note{
+  color:var(--muted);font-size:.9rem;margin-top:10px
+}
+.footer-note{
+  text-align:center;color:var(--muted);font-size:.88rem;padding:6px 0 28px
+}
+@media (max-width: 1120px){
+  .app{grid-template-columns:1fr}
+  .sidebar{position:relative;top:auto}
+  .hero-grid{grid-template-columns:1fr}
+  .cards-grid.cols-2{grid-template-columns:1fr}
+}
+@media (max-width: 760px){
+  .app{padding:14px}
+  .hero,.section-panel{padding:22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile-top{align-items:flex-start}
+  .hero-top{display:block}
+  .hero .doc-title{text-align:left;margin-top:14px}
+  .content-card.project-card .card-body{grid-template-columns:1fr}
+  .section-head{display:block}
+  .contact-item{display:block}
+}
+@media print{
+  body{background:#fff}
+  .app{display:block;max-width:none;padding:0}
+  .sidebar,.actions,.print-note{display:none !important}
+  .hero,.section-panel,.content-card,.table-wrap{box-shadow:none;background:#fff}
+  .hero,.section-panel{border:1px solid #ddd; page-break-inside:avoid; margin-bottom:14pt}
+  .content-card{page-break-inside:avoid}
+  a{color:inherit !important;text-decoration:none !important;border:none !important}
+}
+
+@media (max-width: 900px){
+  .stats{grid-template-columns:1fr 1fr;max-width:none}
+}
+@media (max-width: 640px){
+  .stats{grid-template-columns:1fr}
+  .doc-title{max-width:none}
+}
+
+
+
+.overview-area{display:grid;gap:22px}
+.overview-panel{display:grid;gap:22px}
+.section-subhead{margin:2px 0 0}
+.overview-panel .section-subhead{margin:0 0 2px}
+.section-subhead .section-kicker{margin-bottom:8px}
+.section-subhead h2{margin:0;font-size:clamp(1.6rem,2.6vw,2.25rem);letter-spacing:-.03em;line-height:1.1}
+.overview-panel .content-card{width:100%;padding:0;border:none;box-shadow:none;background:transparent}
+.overview-panel .card-head{display:none}
+
+.simple-formation-list{display:grid;gap:12px;}
+.simple-formation-card{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.03);}
+.simple-formation-year{display:inline-block;margin-bottom:10px;padding:5px 11px;border-radius:999px;background:var(--accent-soft);font-size:.90rem;font-weight:700;letter-spacing:.01em;}
+.simple-formation-degree{margin:0 0 4px 0;font-size:1.05rem;line-height:1.28;letter-spacing:-.01em;}
+.simple-formation-school{margin:0 0 10px 0;color:var(--muted);font-weight:600;}
+.simple-formation-meta{display:grid;gap:7px;font-size:.95rem;line-height:1.55;}
+.simple-formation-meta p{margin:0;}
+.simple-formation-meta strong{font-weight:700;}
+.simple-formation-meta ul{margin:2px 0 0 1.1rem;padding:0;}
+.simple-formation-meta li{margin:.18rem 0;}
+
+
+
+.simple-professional-list{display:grid;gap:12px;}
+.simple-professional-card{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.03);}
+.simple-professional-year{display:inline-block;margin-bottom:10px;padding:5px 11px;border-radius:999px;background:var(--accent-soft);font-size:.90rem;font-weight:700;letter-spacing:.01em;}
+.simple-professional-role{margin:0 0 4px 0;font-size:1.05rem;line-height:1.28;letter-spacing:-.01em;}
+.simple-professional-org{margin:0 0 10px 0;color:var(--muted);font-weight:600;}
+.simple-professional-meta{display:grid;gap:7px;font-size:.95rem;line-height:1.55;}
+.simple-professional-meta p{margin:0;}
+.simple-professional-meta strong{font-weight:700;}
+.simple-professional-meta ul{margin:2px 0 0 1.1rem;padding:0;}
+.simple-professional-meta li{margin:.18rem 0;}
+
+/* Teaching intro + summary cards */
+#teaching .section-intro p{
+  text-align: justify;
+}
+.teaching-summary-cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin:22px 0 10px 0;
+}
+.teaching-summary-card{
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:20px;
+  padding:22px 24px;
+  box-shadow:0 10px 28px rgba(15,23,42,.06);
+  text-align:center;
+}
+.teaching-summary-number{
+  display:block;
+  font-size:2rem;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin-bottom:8px;
+}
+.teaching-summary-label{
+  display:block;
+  font-size:1rem;
+  font-weight:600;
+  margin-bottom:6px;
+}
+.teaching-summary-meta{
+  display:block;
+  font-size:.95rem;
+  color:rgba(15,23,42,.72);
+}
+@media (max-width: 980px){
+  .teaching-summary-cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width: 760px){
+  .teaching-summary-cards{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* Comment j'enseigne – accordéons */
+#principmoda .card-head{
+  padding-bottom: 10px;
+}
+#principmoda .card-title{
+  margin: 0;
+}
+.pedagogy-accordion{
+  display: grid;
+  gap: 18px;
+}
+.pedagogy-item{
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 28px;
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+.pedagogy-item summary{
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+}
+.pedagogy-item summary::-webkit-details-marker{
+  display: none;
+}
+.pedagogy-title{
+  font-size: 1.18rem;
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #111827;
+  margin: 0 0 8px 0;
+}
+.pedagogy-meta{
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: #475569;
+}
+.pedagogy-icon{
+  flex: 0 0 auto;
+  position: relative;
+  width: 28px;
+  height: 28px;
+  opacity: 0.55;
+}
+.pedagogy-icon::before,
+.pedagogy-icon::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: #6b7280;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  transition: transform .2s ease, opacity .2s ease;
+}
+.pedagogy-icon::after{
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.pedagogy-item[open] .pedagogy-icon::after{
+  opacity: 0;
+}
+.pedagogy-content{
+  padding: 0 32px 28px 32px;
+  color: #243041;
+}
+.pedagogy-content-inner{
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  padding-top: 22px;
+}
+.pedagogy-content p{
+  margin: 0 0 14px 0;
+  text-align: justify;
+}
+.pedagogy-content p:last-child{
+  margin-bottom: 0;
+}
+.pedagogy-content a{
+  color: inherit;
+  text-decoration-thickness: 1px;
+}
+@media (max-width: 820px){
+  .pedagogy-item summary{
+    padding: 22px 22px;
+  }
+  .pedagogy-content{
+    padding: 0 22px 22px 22px;
+  }
+  .pedagogy-title{
+    font-size: 1.05rem;
+  }
+}
+
+
+.pedagogy-action{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  flex:0 0 auto;
+}
+.pedagogy-action-text{
+  font-size:0.82rem;
+  font-weight:600;
+  color:#64748b;
+  white-space:nowrap;
+}
+
+
+/* Research intro + summary cards */
+#research .section-intro p{
+  text-align: justify;
+}
+.research-summary-cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+  margin:22px 0 10px 0;
+}
+.research-summary-card{
+  background:rgba(255,255,255,.88);
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:20px;
+  padding:22px 24px;
+  box-shadow:0 10px 28px rgba(15,23,42,.06);
+  text-align:center;
+}
+.research-summary-number{
+  display:block;
+  font-size:2rem;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-0.03em;
+  margin-bottom:8px;
+}
+.research-summary-label{
+  display:block;
+  font-size:1rem;
+  font-weight:600;
+  margin-bottom:6px;
+}
+.research-summary-meta{
+  display:block;
+  font-size:.95rem;
+  color:rgba(15,23,42,.72);
+}
+@media (max-width: 980px){
+  .research-summary-cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width: 760px){
+  .research-summary-cards{
+    grid-template-columns:1fr;
+  }
+}
+
+
+/* Justification du contenu de recherche */
+#research .card-body p{
+  text-align: justify;
+}
+
+
+/* Accordéons de résumé dans Recherche */
+.research-summary-toggle{
+  margin: 14px 0 0 0;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 14px;
+}
+.research-summary-toggle summary{
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+.research-summary-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.research-summary-toggle .toggle-icon{
+  position: relative;
+  width: 16px;
+  height: 16px;
+  display:inline-block;
+  opacity:.8;
+}
+.research-summary-toggle .toggle-icon::before,
+.research-summary-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:12px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.research-summary-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.research-summary-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.research-summary-content{
+  padding-top: 12px;
+}
+.research-summary-content p{
+  margin:0;
+  text-align:justify;
+}
+
+
+/* Résumé dépliable dans les blocs Master / Doctorat */
+.research-summary-toggle{
+  margin: 14px 0 0 0;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 14px;
+}
+.research-summary-toggle summary{
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+.research-summary-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.research-summary-toggle .toggle-icon{
+  position: relative;
+  width: 16px;
+  height: 16px;
+  display:inline-block;
+  opacity:.8;
+}
+.research-summary-toggle .toggle-icon::before,
+.research-summary-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:12px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.research-summary-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.research-summary-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.research-summary-content{
+  padding-top: 12px;
+}
+.research-summary-content p{
+  margin:0;
+  text-align:justify;
+}
+
+
+/* Articles scientifiques — version plus éditoriale */
+.article-summary-stack{
+  display:grid;
+  gap:18px;
+}
+.article-summary-card{
+  display:grid;
+  grid-template-columns: 140px minmax(0,1fr) auto;
+  gap:22px;
+  align-items:start;
+  background:rgba(255,255,255,.90);
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:26px;
+  padding:26px 28px;
+  box-shadow:0 10px 30px rgba(15,23,42,.05);
+}
+.article-summary-year{
+  font-size:2rem;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-0.04em;
+  color:#334155;
+  align-self:center;
+  display:flex;
+  align-items:center;
+  min-height:100%;
+}
+.article-summary-citation{
+  font-size:1.02rem;
+  line-height:1.72;
+  color:#111827;
+}
+.article-summary-citation em{
+  font-style:italic;
+}
+.article-summary-rank{
+  justify-self:end;
+  align-self:start;
+  display:inline-flex;
+  align-items:center;
+  border:1px solid rgba(15,23,42,.10);
+  background:rgba(248,250,252,.92);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:.9rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#334155;
+  white-space:nowrap;
+}
+.article-summary-card strong{
+  font-weight:700;
+}
+@media (max-width: 980px){
+  .article-summary-card{
+    grid-template-columns: 1fr;
+    gap:14px;
+  }
+  .article-summary-rank{
+    justify-self:start;
+  }
+}
+
+/* Détail de publication — version plus éditoriale */
+.publication-detail-card{
+  overflow:hidden;
+}
+.publication-detail-header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:18px;
+  padding:0 0 18px 0;
+  border-bottom:1px solid rgba(15,23,42,.08);
+  margin-bottom:18px;
+}
+.publication-detail-year{
+  font-size:1.75rem;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-0.04em;
+  color:#334155;
+  flex:0 0 auto;
+}
+.publication-detail-type{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid rgba(15,23,42,.10);
+  background:rgba(248,250,252,.92);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:.85rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#334155;
+  white-space:nowrap;
+}
+.publication-detail-ref{
+  font-size:1.02rem;
+  line-height:1.75;
+  color:#111827;
+  margin:0 0 18px 0;
+}
+.publication-detail-ref p{
+  margin:0;
+}
+.publication-detail-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-top:10px;
+}
+.publication-detail-block{
+  background:rgba(248,250,252,.72);
+  border:1px solid rgba(15,23,42,.06);
+  border-radius:20px;
+  padding:18px 20px;
+}
+.publication-detail-block h4{
+  margin:0 0 12px 0;
+  font-size:.92rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:#475569;
+}
+.publication-detail-block p{
+  margin:0;
+  text-align:justify;
+}
+.publication-detail-block ul{
+  margin:0;
+  padding-left:18px;
+}
+.publication-detail-block li{
+  margin:0 0 10px 0;
+}
+.publication-detail-block li:last-child{
+  margin-bottom:0;
+}
+@media (max-width: 900px){
+  .publication-detail-grid{
+    grid-template-columns:1fr;
+  }
+  .publication-detail-header{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+/* Articles scientifiques — accordéons avec détails au clic */
+.article-summary-accordion{
+  display:grid;
+  gap:18px;
+}
+.article-summary-item{
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:26px;
+  background:rgba(255,255,255,.90);
+  box-shadow:0 10px 30px rgba(15,23,42,.05);
+  overflow:hidden;
+}
+.article-summary-item summary{
+  list-style:none;
+  cursor:pointer;
+  display:grid;
+  grid-template-columns:140px minmax(0,1fr) auto auto;
+  gap:22px;
+  align-items:center;
+  padding:26px 28px;
+}
+.article-summary-item summary::-webkit-details-marker{
+  display:none;
+}
+.article-summary-item .article-summary-year{
+  font-size:2rem;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-0.04em;
+  color:#334155;
+  display:flex;
+  align-items:center;
+  min-height:100%;
+}
+.article-summary-item .article-summary-citation{
+  font-size:1.02rem;
+  line-height:1.72;
+  color:#111827;
+}
+.article-summary-item .article-summary-rank{
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  border:1px solid rgba(15,23,42,.10);
+  background:rgba(248,250,252,.92);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:.9rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#334155;
+  white-space:nowrap;
+}
+.article-summary-action{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#64748b;
+  font-size:.84rem;
+  font-weight:600;
+  white-space:nowrap;
+}
+.article-summary-action .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.article-summary-action .toggle-icon::before,
+.article-summary-action .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.article-summary-action .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.article-summary-item[open] .article-summary-action .toggle-icon::after{
+  opacity:0;
+}
+.article-summary-expand{
+  padding:0 28px 28px 28px;
+}
+.article-summary-expand-inner{
+  border-top:1px solid rgba(15,23,42,.08);
+  padding-top:18px;
+}
+.article-summary-link{
+  margin:0 0 16px 0;
+  font-size:.95rem;
+}
+.article-summary-link a{
+  color:inherit;
+}
+.article-summary-detail-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.article-summary-detail-block{
+  background:rgba(248,250,252,.72);
+  border:1px solid rgba(15,23,42,.06);
+  border-radius:20px;
+  padding:18px 20px;
+}
+.article-summary-detail-block h4{
+  margin:0 0 12px 0;
+  font-size:.92rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:#475569;
+}
+.article-summary-detail-block p{
+  margin:0;
+  text-align:justify;
+}
+.article-summary-detail-block ul{
+  margin:0;
+  padding-left:18px;
+}
+.article-summary-detail-block li{
+  margin:0 0 10px 0;
+}
+.article-summary-detail-block li:last-child{
+  margin-bottom:0;
+}
+@media (max-width: 980px){
+  .article-summary-item summary{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .article-summary-item .article-summary-rank{
+    justify-self:start;
+  }
+  .article-summary-detail-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Badge FNEGE sous la date */
+.article-summary-item summary{
+  grid-template-columns:180px minmax(0,1fr) auto;
+}
+.article-summary-datecol{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  min-height:100%;
+}
+.article-summary-item .article-summary-year{
+  justify-content:center;
+  text-align:center;
+}
+.article-summary-item .article-summary-rank{
+  justify-self:center;
+}
+@media (max-width: 980px){
+  .article-summary-item summary{
+    grid-template-columns:1fr;
+  }
+  .article-summary-datecol{
+    align-items:flex-start;
+  }
+  .article-summary-item .article-summary-year{
+    justify-content:flex-start;
+    text-align:left;
+  }
+  .article-summary-item .article-summary-rank{
+    justify-self:start;
+  }
+}
+
+
+/* Centrage réel du badge FNEGE sous l'année */
+.article-summary-item .article-summary-datecol{
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:16px;
+  width:max-content;
+  margin:0 auto;
+}
+.article-summary-item .article-summary-year{
+  display:block;
+  text-align:center;
+  min-height:auto;
+  width:100%;
+}
+.article-summary-item .article-summary-rank{
+  justify-self:center;
+  align-self:center;
+  margin:0 auto;
+}
+
+
+/* Décalage léger vers la gauche de la colonne année/FNEGE */
+.article-summary-item summary{
+  grid-template-columns:160px minmax(0,1fr) auto;
+}
+.article-summary-item .article-summary-datecol{
+  margin-left: 8px;
+  margin-right: 0;
+}
+@media (max-width: 980px){
+  .article-summary-item summary{
+    grid-template-columns:1fr;
+  }
+  .article-summary-item .article-summary-datecol{
+    margin-left: 0;
+  }
+}
+
+
+/* Chapitre d'ouvrage — version éditoriale */
+.book-chapter-card{
+  overflow:hidden;
+}
+.book-chapter-ref{
+  font-size:1.02rem;
+  line-height:1.75;
+  color:#111827;
+  margin:0;
+}
+.book-chapter-ref p{
+  margin:0;
+  text-align:justify;
+}
+.book-chapter-ref a{
+  color:inherit;
+}
+.book-chapter-toggle{
+  margin:20px 0 0 0;
+  border-top:1px solid rgba(15,23,42,.08);
+  padding-top:16px;
+}
+.book-chapter-toggle summary{
+  list-style:none;
+  cursor:pointer;
+  display:block;
+}
+.book-chapter-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.book-chapter-toggle .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.book-chapter-toggle .toggle-icon::before,
+.book-chapter-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.book-chapter-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.book-chapter-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.book-chapter-expand{
+  padding-top:16px;
+}
+.book-chapter-detail-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.book-chapter-detail-block{
+  background:rgba(248,250,252,.72);
+  border:1px solid rgba(15,23,42,.06);
+  border-radius:20px;
+  padding:18px 20px;
+}
+.book-chapter-detail-block h4{
+  margin:0 0 12px 0;
+  font-size:.92rem;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:#475569;
+}
+.book-chapter-detail-block p{
+  margin:0;
+  text-align:justify;
+}
+.book-chapter-detail-block ul{
+  margin:0;
+  padding-left:18px;
+}
+.book-chapter-detail-block li{
+  margin:0 0 10px 0;
+}
+.book-chapter-detail-block li:last-child{
+  margin-bottom:0;
+}
+@media (max-width: 900px){
+  .book-chapter-detail-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Chapitre d'ouvrage — année mise en avant */
+.book-chapter-section-title{
+  margin: 0 0 18px 0;
+  font-size: 1.45rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #111827;
+}
+.book-chapter-card .card-head{
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.book-chapter-top{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr) auto;
+  gap:26px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.book-chapter-yearcol{
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:10px;
+  min-height:100%;
+}
+.book-chapter-year{
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  color: #334155;
+  text-align:center;
+}
+.book-chapter-ref{
+  margin: 0;
+}
+@media (max-width: 900px){
+  .book-chapter-top{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .book-chapter-yearcol{
+    justify-items: start;
+  }
+  .book-chapter-year{
+    text-align: left;
+  }
+}
+
+.book-chapter-action{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  color:#64748b;
+  font-size:.84rem;
+  font-weight:600;
+  white-space:nowrap;
+  justify-self:end;
+  align-self:center;
+}
+.book-chapter-action .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.book-chapter-action .toggle-icon::before,
+.book-chapter-action .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.book-chapter-action .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.book-chapter-toggle[open] .book-chapter-action .toggle-icon::after{
+  opacity:0;
+}
+.book-chapter-toggle{
+  margin:0;
+  border-top:none;
+  padding-top:0;
+}
+.book-chapter-toggle summary{
+  list-style:none;
+  cursor:pointer;
+  display:block;
+}
+.book-chapter-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.book-chapter-expand{
+  padding-top:16px;
+  border-top:1px solid rgba(15,23,42,.08);
+  margin-top:16px;
+}
+@media (max-width: 900px){
+  .book-chapter-top{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .book-chapter-yearcol{
+    justify-items: start;
+  }
+  .book-chapter-year{
+    text-align: left;
+  }
+  .book-chapter-action{
+    justify-self:start;
+  }
+}
+
+
+@media (max-width: 900px){
+  .book-chapter-top{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  .book-chapter-yearcol{
+    justify-items:start;
+  }
+  .book-chapter-year{
+    text-align:left;
+  }
+  .book-chapter-action{
+    justify-self:start;
+  }
+}
+
+
+/* Chapitre d’ouvrage — version stable comme les articles */
+.book-chapter-section-title{
+  margin: 0 0 18px 0;
+  font-size: 1.22rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+.book-chapter-card{
+  overflow: hidden;
+}
+.book-chapter-card .card-body{
+  padding-top: 24px;
+}
+.book-chapter-item summary{
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 180px minmax(0,1fr) auto;
+  gap: 26px;
+  align-items: center;
+}
+.book-chapter-item summary::-webkit-details-marker{
+  display: none;
+}
+.book-chapter-yearcol{
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 100%;
+}
+.book-chapter-year{
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #334155;
+  text-align: center;
+}
+.book-chapter-ref{
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: #111827;
+}
+.book-chapter-ref p{
+  margin: 0;
+  text-align: justify;
+}
+.book-chapter-ref a{
+  color: inherit;
+}
+.book-chapter-action{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #64748b;
+  font-size: .84rem;
+  font-weight: 600;
+  white-space: nowrap;
+  justify-self: end;
+}
+.book-chapter-action .toggle-icon{
+  position: relative;
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  opacity: .8;
+}
+.book-chapter-action .toggle-icon::before,
+.book-chapter-action .toggle-icon::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  background: #64748b;
+  border-radius: 999px;
+  transform: translate(-50%,-50%);
+  transition: transform .2s ease, opacity .2s ease;
+}
+.book-chapter-action .toggle-icon::after{
+  transform: translate(-50%,-50%) rotate(90deg);
+}
+.book-chapter-item[open] .book-chapter-action .toggle-icon::after{
+  opacity: 0;
+}
+.book-chapter-expand{
+  padding-top: 18px;
+}
+.book-chapter-expand-inner{
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 18px;
+}
+@media (max-width: 900px){
+  .book-chapter-item summary{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .book-chapter-yearcol{
+    justify-items: start;
+  }
+  .book-chapter-year{
+    text-align: left;
+  }
+  .book-chapter-action{
+    justify-self: start;
+  }
+}
+
+
+/* Chapitre d'ouvrage avec encadré externe + encadré interne */
+.book-chapter-outer{
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(15,23,42,.08);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(15,23,42,.04);
+  margin: 0 0 24px 0;
+}
+.book-chapter-outer-title{
+  margin: 0 0 18px 0;
+  font-size: 1.22rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+.book-chapter-outer .book-chapter-card{
+  margin: 0;
+}
+
+
+/* Ajustement horizontal de la date du chapitre d’ouvrage */
+.book-chapter-card .card-body{
+  padding-left: 18px;
+}
+.book-chapter-item summary{
+  grid-template-columns: 170px minmax(0,1fr) auto;
+}
+.book-chapter-yearcol{
+  margin-left: -6px;
+}
+@media (max-width: 900px){
+  .book-chapter-card .card-body{
+    padding-left: 24px;
+  }
+  .book-chapter-yearcol{
+    margin-left: 0;
+  }
+}
+
+
+/* Alignement réel de la date du chapitre d’ouvrage sur les dates des articles */
+.book-chapter-outer{
+  padding-left: 28px;
+  padding-right: 28px;
+}
+.book-chapter-card .card-body{
+  padding-left: 6px !important;
+  padding-right: 24px;
+}
+.book-chapter-item summary{
+  grid-template-columns: 150px minmax(0,1fr) auto !important;
+  gap: 22px;
+}
+.book-chapter-yearcol{
+  margin-left: -14px !important;
+  justify-items: start;
+}
+.book-chapter-year{
+  text-align: left;
+}
+@media (max-width: 900px){
+  .book-chapter-card .card-body{
+    padding-left: 24px !important;
+    padding-right: 24px;
+  }
+  .book-chapter-item summary{
+    grid-template-columns: 1fr !important;
+  }
+  .book-chapter-yearcol{
+    margin-left: 0 !important;
+    justify-items: start;
+  }
+}
+
+
+/* Rééquilibrage fin de la date 2025 */
+.book-chapter-card .card-body{
+  padding-left: 18px !important;
+  padding-right: 24px;
+}
+.book-chapter-item summary{
+  grid-template-columns: 160px minmax(0,1fr) auto !important;
+  gap: 24px;
+}
+.book-chapter-yearcol{
+  margin-left: -2px !important;
+  justify-items: center;
+}
+.book-chapter-year{
+  text-align: center;
+}
+@media (max-width: 900px){
+  .book-chapter-card .card-body{
+    padding-left: 24px !important;
+  }
+  .book-chapter-item summary{
+    grid-template-columns: 1fr !important;
+  }
+  .book-chapter-yearcol{
+    margin-left: 0 !important;
+    justify-items: start;
+  }
+  .book-chapter-year{
+    text-align: left;
+  }
+}
+
+
+/* Réduction de l'espace au-dessus de la citation du chapitre */
+.book-chapter-item summary{
+  align-items: start;
+}
+.book-chapter-yearcol{
+  align-self: center;
+}
+.book-chapter-action{
+  align-self: start;
+  margin-top: 6px;
+}
+.book-chapter-ref{
+  margin-top: -6px;
+}
+
+
+/* Ajustement supplémentaire de l'air au-dessus de la citation du chapitre */
+.book-chapter-card .card-body{
+  padding-top: 12px !important;
+}
+.book-chapter-item summary{
+  align-items: start !important;
+}
+.book-chapter-ref{
+  margin-top: -18px !important;
+}
+.book-chapter-ref p{
+  margin-top: 0 !important;
+}
+.book-chapter-action{
+  margin-top: -2px !important;
+}
+
+
+/* Décalage léger de la date du chapitre vers la gauche */
+.book-chapter-yearcol{
+  margin-left: -6px !important;
+}
+@media (max-width: 900px){
+  .book-chapter-yearcol{
+    margin-left: 0 !important;
+  }
+}
+
+
+/* Alignement définitif de 2025 sur la colonne des années des articles */
+.book-chapter-card .card-body{
+  padding: 26px 28px !important;
+}
+.book-chapter-item summary{
+  grid-template-columns: 140px minmax(0,1fr) auto !important;
+  gap: 22px !important;
+  align-items: start !important;
+}
+.book-chapter-yearcol{
+  justify-items: center !important;
+  align-content: start !important;
+  margin-left: 0 !important;
+}
+.book-chapter-year{
+  text-align: center !important;
+}
+.book-chapter-ref{
+  margin-top: -18px !important;
+}
+.book-chapter-action{
+  margin-top: -2px !important;
+}
+@media (max-width: 900px){
+  .book-chapter-card .card-body{
+    padding: 24px !important;
+  }
+  .book-chapter-item summary{
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .book-chapter-yearcol{
+    justify-items: start !important;
+    margin-left: 0 !important;
+  }
+  .book-chapter-year{
+    text-align: left !important;
+  }
+}
+
+
+/* Communications — version éditoriale */
+.communication-stack{
+  display:grid;
+  gap:18px;
+}
+.communication-card{
+  display:grid;
+  grid-template-columns:120px minmax(0,1fr) auto;
+  gap:24px;
+  align-items:start;
+  background:rgba(255,255,255,.90);
+  border:1px solid rgba(15,23,42,.08);
+  border-radius:26px;
+  padding:26px 28px;
+  box-shadow:0 10px 30px rgba(15,23,42,.05);
+}
+.communication-year{
+  font-size:2rem;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-0.04em;
+  color:#334155;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100%;
+}
+.communication-main{
+  min-width:0;
+}
+.communication-ref{
+  margin:0 0 14px 0;
+  font-size:1.02rem;
+  line-height:1.72;
+  color:#111827;
+}
+.communication-ref p{
+  margin:0;
+}
+.communication-note{
+  background:rgba(248,250,252,.78);
+  border:1px solid rgba(15,23,42,.06);
+  border-radius:18px;
+  padding:14px 16px;
+  font-size:.96rem;
+  line-height:1.65;
+  color:#334155;
+}
+.communication-note p{
+  margin:0;
+}
+.communication-event{
+  justify-self:end;
+  align-self:start;
+  display:inline-flex;
+  align-items:center;
+  border:1px solid rgba(15,23,42,.10);
+  background:rgba(248,250,252,.92);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:.9rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#334155;
+  white-space:nowrap;
+}
+@media (max-width: 980px){
+  .communication-card{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+  .communication-year{
+    justify-content:flex-start;
+  }
+  .communication-event{
+    justify-self:start;
+  }
+}
+
+/* Alignement de 2025 sur la même logique que les années des articles */
+.book-chapter-card .card-body{
+  padding: 0 !important;
+}
+.book-chapter-item summary{
+  padding: 26px 28px;
+  grid-template-columns: 140px minmax(0,1fr) auto !important;
+  gap: 22px !important;
+  align-items: center !important;
+}
+.book-chapter-yearcol{
+  width: max-content;
+  margin: 0 auto !important;
+  justify-items: center !important;
+  align-content: center !important;
+}
+.book-chapter-year{
+  text-align: center !important;
+}
+.book-chapter-ref{
+  margin-top: -18px !important;
+}
+.book-chapter-action{
+  align-self: center !important;
+  margin-top: -2px !important;
+}
+@media (max-width: 900px){
+  .book-chapter-card .card-body{
+    padding: 0 !important;
+  }
+  .book-chapter-item summary{
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .book-chapter-yearcol{
+    width: auto;
+    margin: 0 !important;
+    justify-items: start !important;
+  }
+  .book-chapter-year{
+    text-align: left !important;
+  }
+}
+
+
+/* Recalage de 2025 sur la logique des années des Communications */
+.book-chapter-item summary{
+  grid-template-columns: 120px minmax(0,1fr) auto !important;
+  gap: 24px !important;
+}
+.book-chapter-yearcol{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:100% !important;
+  width:auto !important;
+  margin:0 !important;
+}
+.book-chapter-year{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:100% !important;
+  text-align:center !important;
+}
+@media (max-width: 900px){
+  .book-chapter-item summary{
+    grid-template-columns: 1fr !important;
+  }
+  .book-chapter-yearcol{
+    justify-content:flex-start !important;
+  }
+  .book-chapter-year{
+    justify-content:flex-start !important;
+    text-align:left !important;
+  }
+}
+
+
+/* Centrage réel du bloc 2025 dans son encadré */
+.book-chapter-item summary{
+  grid-template-columns: 120px minmax(0,1fr) auto !important;
+  gap: 24px !important;
+  align-items: center !important;
+  min-height: 230px;
+}
+.book-chapter-yearcol{
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: stretch !important;
+  width: 120px !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.book-chapter-year{
+  display: block !important;
+  width: 100%;
+  text-align: center !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+@media (max-width: 900px){
+  .book-chapter-item summary{
+    min-height: unset;
+  }
+  .book-chapter-yearcol{
+    width: auto !important;
+    height: auto !important;
+    justify-content: flex-start !important;
+  }
+  .book-chapter-year{
+    text-align: left !important;
+  }
+}
+
+
+/* Plusieurs chapitres d'ouvrage */
+.book-chapter-inner-stack{
+  display:grid;
+  gap:18px;
+}
+
+/* Réduction légère des bords du chapitre d’ouvrage */
+.book-chapter-outer{
+  padding: 22px !important;
+}
+.book-chapter-card{
+  border-radius: 22px !important;
+}
+.book-chapter-item summary{
+  padding: 22px 24px !important;
+}
+
+
+/* Resserrement du bloc Chapitre d’ouvrage + centrage réel de 2025 */
+.book-chapter-outer{
+  padding: 18px !important;
+}
+.book-chapter-card .card-body{
+  padding: 0 !important;
+}
+.book-chapter-item summary{
+  padding: 16px 22px !important;
+  min-height: 0 !important;
+  align-items: center !important;
+}
+.book-chapter-item{
+  display: block;
+}
+.book-chapter-yearcol{
+  width: 140px !important;
+  min-height: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: stretch !important;
+}
+.book-chapter-year{
+  width: 100%;
+  margin: 0 !important;
+  display: block !important;
+  text-align: center !important;
+  line-height: 1 !important;
+}
+.book-chapter-ref{
+  margin-top: 0 !important;
+}
+.book-chapter-ref p{
+  margin: 0 !important;
+}
+.book-chapter-action{
+  margin-top: 0 !important;
+  align-self: center !important;
+}
+.book-chapter-expand{
+  padding-top: 14px !important;
+}
+.book-chapter-expand-inner{
+  padding-top: 14px !important;
+  margin-top: 0 !important;
+}
+@media (max-width: 900px){
+  .book-chapter-item summary{
+    padding: 18px !important;
+  }
+  .book-chapter-yearcol{
+    width: auto !important;
+    justify-content: flex-start !important;
+  }
+  .book-chapter-year{
+    text-align: left !important;
+  }
+}
+
+
+/* Ajustement fin de la position de 2025 */
+.book-chapter-item summary{
+  grid-template-columns: 140px minmax(0,1fr) auto !important;
+  gap: 22px !important;
+  align-items: start !important;
+}
+.book-chapter-yearcol{
+  width: 140px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  align-self: center !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+.book-chapter-year{
+  width: 100%;
+  text-align: center !important;
+  margin: 0 !important;
+}
+.book-chapter-action{
+  align-self: center !important;
+}
+
+
+/* Décalage ciblé de 2025 pour l'aligner avec la ligne centrale de la citation */
+.book-chapter-yearcol{
+  align-self: start !important;
+  justify-content: flex-start !important;
+  padding-top: 78px !important;
+}
+.book-chapter-year{
+  text-align: center !important;
+}
+@media (max-width: 900px){
+  .book-chapter-yearcol{
+    padding-top: 0 !important;
+    justify-content: flex-start !important;
+  }
+  .book-chapter-year{
+    text-align: left !important;
+  }
+}
+
+
+/* Ajustement fin demandé pour 2025 : plus haut et légèrement vers la gauche */
+.book-chapter-yearcol{
+  align-self: start !important;
+  justify-content: flex-start !important;
+  padding-top: 38px !important;
+  margin-left: -18px !important;
+}
+.book-chapter-year{
+  text-align: center !important;
+}
+@media (max-width: 900px){
+  .book-chapter-yearcol{
+    padding-top: 0 !important;
+    margin-left: 0 !important;
+    justify-content: flex-start !important;
+  }
+  .book-chapter-year{
+    text-align: left !important;
+  }
+}
+
+
+/* Micro-décalage supplémentaire de 2025 vers la gauche */
+.book-chapter-yearcol{
+  margin-left: -26px !important;
+}
+@media (max-width: 900px){
+  .book-chapter-yearcol{
+    margin-left: 0 !important;
+  }
+}
+
+
+/* Le Comptoir des jeux — version plus éditoriale */
+.comptoir-card{
+  overflow:hidden;
+}
+.comptoir-card .card-head{
+  padding-bottom:18px;
+}
+.comptoir-card .card-title{
+  margin:0;
+}
+.comptoir-layout{
+  display:grid;
+  grid-template-columns:120px minmax(0,1fr);
+  gap:26px;
+  align-items:start;
+}
+.comptoir-year{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100%;
+  font-size:2rem;
+  line-height:1;
+  font-weight:700;
+  letter-spacing:-0.04em;
+  color:#334155;
+}
+.comptoir-content{
+  display:grid;
+  gap:14px;
+}
+.comptoir-content p{
+  margin:0;
+  text-align:justify;
+}
+.comptoir-status{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:4px;
+}
+.comptoir-pill{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid rgba(15,23,42,.10);
+  background:rgba(248,250,252,.92);
+  border-radius:999px;
+  padding:8px 14px;
+  font-size:.88rem;
+  font-weight:600;
+  color:#334155;
+  white-space:nowrap;
+}
+@media (max-width: 900px){
+  .comptoir-layout{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  .comptoir-year{
+    justify-content:flex-start;
+  }
+}
+
+/* Correction robuste du bloc Le comptoir des jeux */
+.comptoir-card .card-body{
+  padding-top: 6px;
+}
+.comptoir-layout{
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 26px !important;
+  width: 100% !important;
+}
+.comptoir-year{
+  flex: 0 0 120px !important;
+  width: 120px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  font-size: 2rem;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #334155;
+  margin-top: 2px;
+}
+.comptoir-content{
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  display: block !important;
+}
+.comptoir-content p{
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 14px 0 !important;
+  text-align: justify !important;
+  text-justify: inter-word;
+  line-height: 1.72;
+}
+.comptoir-content p:last-of-type{
+  margin-bottom: 0 !important;
+}
+.comptoir-status{
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+@media (max-width: 900px){
+  .comptoir-layout{
+    display: block !important;
+  }
+  .comptoir-year{
+    width: auto !important;
+    justify-content: flex-start !important;
+    margin: 0 0 16px 0;
+  }
+}
+
+
+/* Correction définitive du bloc Le comptoir des jeux */
+.comptoir-card .card-body{
+  display: block !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  padding: 18px 0 0 0 !important;
+}
+.comptoir-card .comptoir-layout{
+  display: grid !important;
+  grid-template-columns: 120px minmax(0, 1fr) !important;
+  gap: 26px !important;
+  align-items: start !important;
+  width: 100% !important;
+}
+.comptoir-card .comptoir-year{
+  width: 120px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  font-size: 2rem !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em !important;
+  color: #334155 !important;
+  margin: 4px 0 0 0 !important;
+  flex: 0 0 120px !important;
+}
+.comptoir-card .comptoir-content{
+  display: block !important;
+  min-width: 0 !important;
+  width: auto !important;
+  max-width: none !important;
+}
+.comptoir-card .comptoir-content p{
+  width: auto !important;
+  max-width: none !important;
+  display: block !important;
+  margin: 0 0 16px 0 !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  line-height: 1.72 !important;
+}
+.comptoir-card .comptoir-content p:last-of-type{
+  margin-bottom: 0 !important;
+}
+.comptoir-card .comptoir-status{
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-top: 16px !important;
+}
+@media (max-width: 900px){
+  .comptoir-card .card-body{
+    padding-top: 14px !important;
+  }
+  .comptoir-card .comptoir-layout{
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .comptoir-card .comptoir-year{
+    width: auto !important;
+    justify-content: flex-start !important;
+    flex: none !important;
+    margin-top: 0 !important;
+  }
+}
+
+
+/* Montée en gamme visuelle du bloc Le comptoir des jeux */
+.comptoir-card{
+  overflow: hidden;
+}
+.comptoir-card .card-head{
+  padding-bottom: 20px !important;
+  border-bottom: 1px solid rgba(15,23,42,.06);
+  margin-bottom: 4px;
+}
+.comptoir-card .card-subtitle{
+  font-size: .82rem !important;
+  letter-spacing: .12em !important;
+  color: #64748b !important;
+}
+.comptoir-card .card-title{
+  font-size: 1.36rem !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.025em !important;
+  margin: 0 !important;
+}
+.comptoir-card .comptoir-year{
+  background: rgba(248,250,252,.9);
+  border: 1px solid rgba(15,23,42,.08);
+  border-radius: 22px;
+  min-height: 92px;
+  align-items: center !important;
+  box-shadow: 0 8px 22px rgba(15,23,42,.04);
+}
+.comptoir-card .comptoir-content{
+  background: rgba(248,250,252,.72);
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 24px;
+  padding: 22px 24px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.comptoir-card .comptoir-content p{
+  color: #1f2937 !important;
+}
+.comptoir-card .comptoir-status{
+  margin-top: 18px !important;
+  padding-top: 4px;
+}
+.comptoir-card .comptoir-pill{
+  background: rgba(255,255,255,.92) !important;
+  border: 1px solid rgba(15,23,42,.08) !important;
+  box-shadow: 0 4px 12px rgba(15,23,42,.03);
+}
+@media (max-width: 900px){
+  .comptoir-card .comptoir-content{
+    padding: 18px !important;
+  }
+  .comptoir-card .comptoir-year{
+    min-height: unset;
+    padding: 14px 18px;
+    width: fit-content !important;
+  }
+}
+
+
+/* Variante éditoriale pour "Le comptoir des jeux" */
+.comptoir-hero{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  margin: 2px 0 22px 0;
+}
+.comptoir-icon{
+  font-size: 2.35rem;
+  line-height: 1;
+  width: fit-content;
+}
+.comptoir-meta-line{
+  font-size: .98rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0;
+}
+.comptoir-hero-title{
+  font-size: 1.56rem;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: #111827;
+  margin: 0;
+  font-weight: 700;
+}
+.comptoir-card.variant-hero .card-head{
+  display:none;
+}
+.comptoir-card.variant-hero .card-body{
+  padding-top: 8px !important;
+}
+.comptoir-card.variant-hero .comptoir-layout{
+  grid-template-columns:1fr !important;
+  gap:0 !important;
+}
+.comptoir-card.variant-hero .comptoir-year{
+  display:none !important;
+}
+.comptoir-card.variant-hero .comptoir-content{
+  background: rgba(248,250,252,.72);
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 24px;
+  padding: 24px 26px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.comptoir-card.variant-hero .comptoir-content p{
+  margin: 0 0 14px 0 !important;
+}
+.comptoir-card.variant-hero .comptoir-content p:last-of-type{
+  margin-bottom:0 !important;
+}
+
+/* Comptoir des jeux — texte dépliable */
+.comptoir-toggle{
+  margin: 18px 0 0 0;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 16px;
+}
+.comptoir-toggle summary{
+  list-style:none;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.9rem;
+  font-weight:600;
+  color:#64748b;
+}
+.comptoir-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.comptoir-toggle .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.comptoir-toggle .toggle-icon::before,
+.comptoir-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.comptoir-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.comptoir-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.comptoir-toggle-content{
+  padding-top:16px;
+}
+.comptoir-toggle-content p{
+  margin:0 0 14px 0 !important;
+  text-align:justify !important;
+  line-height:1.72 !important;
+}
+.comptoir-toggle-content p:last-child{
+  margin-bottom:0 !important;
+}
+
+/* Variante éditoriale pour le jeu pédagogique */
+.pedagame-card.variant-hero .card-head{
+  display:none;
+}
+.pedagame-card.variant-hero .card-body{
+  padding-top: 8px !important;
+}
+.pedagame-card .pedagame-layout{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+}
+.pedagame-card .pedagame-content{
+  background: rgba(248,250,252,.72);
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 24px;
+  padding: 24px 26px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.pedagame-hero{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  margin: 2px 0 22px 0;
+}
+.pedagame-icon{
+  font-size: 2.1rem;
+  line-height: 1;
+  width: fit-content;
+}
+.pedagame-meta-line{
+  font-size: .98rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0;
+}
+.pedagame-hero-title{
+  font-size: 1.56rem;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #111827;
+  margin: 0;
+  font-weight: 700;
+}
+.pedagame-toggle{
+  margin: 18px 0 0 0;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 16px;
+}
+.pedagame-toggle summary{
+  list-style:none;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.9rem;
+  font-weight:600;
+  color:#64748b;
+}
+.pedagame-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.pedagame-toggle .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.pedagame-toggle .toggle-icon::before,
+.pedagame-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.pedagame-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.pedagame-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.pedagame-toggle-content{
+  padding-top:16px;
+}
+.pedagame-toggle-content p{
+  margin:0 0 14px 0 !important;
+  text-align:justify !important;
+  line-height:1.72 !important;
+}
+.pedagame-toggle-content p:last-child{
+  margin-bottom:0 !important;
+}
+
+/* Correction définitive du bloc Jeu de société pédagogique */
+.pedagame-card .card-body{
+  display: block !important;
+  grid-template-columns: none !important;
+  gap: 0 !important;
+  padding: 18px 0 0 0 !important;
+}
+.pedagame-card .pedagame-layout{
+  display: block !important;
+  width: 100% !important;
+}
+.pedagame-card .pedagame-content{
+  display: block !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  background: rgba(248,250,252,.72);
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 24px;
+  padding: 24px 26px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.pedagame-card .pedagame-toggle-content{
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+.pedagame-card .pedagame-toggle-content p{
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 0 14px 0 !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  line-height: 1.72 !important;
+}
+.pedagame-card .pedagame-toggle-content p:last-child{
+  margin-bottom: 0 !important;
+}
+@media (max-width: 900px){
+  .pedagame-card .card-body{
+    padding-top: 14px !important;
+  }
+  .pedagame-card .pedagame-content{
+    padding: 18px !important;
+  }
+}
+
+
+/* Bloc Évaluateur AGRH — style éditorial à détails dépliables */
+.agrh-card.variant-hero .card-head{
+  display:none;
+}
+.agrh-card.variant-hero .card-body{
+  display:block !important;
+  grid-template-columns:none !important;
+  gap:0 !important;
+  padding:18px 0 0 0 !important;
+}
+.agrh-layout{
+  display:block !important;
+  width:100% !important;
+}
+.agrh-content{
+  display:block !important;
+  min-width:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  background: rgba(248,250,252,.72);
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 24px;
+  padding: 24px 26px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.agrh-hero{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  margin: 2px 0 22px 0;
+}
+.agrh-icon{
+  font-size: 2.1rem;
+  line-height: 1;
+  width: fit-content;
+}
+.agrh-meta-line{
+  font-size: .98rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0;
+}
+.agrh-hero-title{
+  font-size: 1.56rem;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #111827;
+  margin: 0;
+  font-weight: 700;
+}
+.agrh-toggle{
+  margin: 18px 0 0 0;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 16px;
+}
+.agrh-toggle summary{
+  list-style:none;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.9rem;
+  font-weight:600;
+  color:#64748b;
+}
+.agrh-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.agrh-toggle .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.agrh-toggle .toggle-icon::before,
+.agrh-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.agrh-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.agrh-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.agrh-toggle-content{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  padding-top:16px;
+}
+.agrh-toggle-content p{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 0 14px 0 !important;
+  text-align:justify !important;
+  text-justify:inter-word !important;
+  line-height:1.72 !important;
+}
+.agrh-toggle-content p:last-child{
+  margin-bottom:0 !important;
+}
+@media (max-width:900px){
+  .agrh-card.variant-hero .card-body{
+    padding-top:14px !important;
+  }
+  .agrh-content{
+    padding:18px !important;
+  }
+}
+
+/* Bloc PRISME — style éditorial à détails dépliables */
+.prisme-card.variant-hero .card-head{
+  display:none;
+}
+.prisme-card.variant-hero .card-body{
+  display:block !important;
+  grid-template-columns:none !important;
+  gap:0 !important;
+  padding:18px 0 0 0 !important;
+}
+.prisme-layout{
+  display:block !important;
+  width:100% !important;
+}
+.prisme-content{
+  display:block !important;
+  min-width:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  background: rgba(248,250,252,.72);
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 24px;
+  padding: 24px 26px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.prisme-hero{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  margin: 2px 0 22px 0;
+}
+.prisme-icon{
+  font-size: 2.1rem;
+  line-height: 1;
+  width: fit-content;
+}
+.prisme-meta-line{
+  font-size: .98rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0;
+}
+.prisme-hero-title{
+  font-size: 1.56rem;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #111827;
+  margin: 0;
+  font-weight: 700;
+}
+.prisme-toggle{
+  margin: 18px 0 0 0;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 16px;
+}
+.prisme-toggle summary{
+  list-style:none;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.9rem;
+  font-weight:600;
+  color:#64748b;
+}
+.prisme-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.prisme-toggle .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.prisme-toggle .toggle-icon::before,
+.prisme-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.prisme-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.prisme-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.prisme-toggle-content{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  padding-top:16px;
+}
+.prisme-toggle-content p{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 0 14px 0 !important;
+  text-align:justify !important;
+  text-justify:inter-word !important;
+  line-height:1.72 !important;
+}
+.prisme-toggle-content p:last-child{
+  margin-bottom:0 !important;
+}
+@media (max-width:900px){
+  .prisme-card.variant-hero .card-body{
+    padding-top:14px !important;
+  }
+  .prisme-content{
+    padding:18px !important;
+  }
+}
+
+/* Grille 2x2 pour les 4 blocs de l'engagement collectif */
+.collective-feature-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:22px;
+  margin-top: 8px;
+}
+.collective-feature-grid > article{
+  margin:0 !important;
+}
+.collective-feature-grid .content-card{
+  height:100%;
+}
+@media (max-width: 980px){
+  .collective-feature-grid{
+    grid-template-columns:1fr;
+  }
+}
+
+/* Justification des textes dans Projet et adéquation avec le poste */
+#projection .card-body p{
+  text-align: justify;
+}
+
+
+/* Justification renforcée des textes dans Projet et adéquation avec le poste */
+#projection .section-intro p,
+#projection .card-body p{
+  text-align: justify !important;
+  text-justify: inter-word;
+}
+
+
+/* Correction ciblée : intro projection bien justifiée */
+#projection .section-intro,
+#projection .section-intro p{
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+}
+
+
+/* Projet pédagogique — version éditoriale */
+.pedaproject-card{
+  overflow:hidden;
+}
+.pedaproject-card .card-head{
+  display:none;
+}
+.pedaproject-card .card-body{
+  display:block !important;
+  grid-template-columns:none !important;
+  gap:0 !important;
+  padding:18px 0 0 0 !important;
+}
+.pedaproject-shell{
+  display:block !important;
+  width:100% !important;
+}
+.pedaproject-content{
+  display:block !important;
+  min-width:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  background: rgba(248,250,252,.72);
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 24px;
+  padding: 24px 26px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.pedaproject-hero{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  margin: 2px 0 22px 0;
+}
+.pedaproject-icon{
+  font-size: 2.1rem;
+  line-height: 1;
+  width: fit-content;
+}
+.pedaproject-meta{
+  font-size: .98rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0;
+}
+.pedaproject-title{
+  font-size: 1.56rem;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #111827;
+  margin: 0;
+  font-weight: 700;
+}
+.pedaproject-toggle{
+  margin: 18px 0 0 0;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 16px;
+}
+.pedaproject-toggle summary{
+  list-style:none;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.9rem;
+  font-weight:600;
+  color:#64748b;
+}
+.pedaproject-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.pedaproject-toggle .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.pedaproject-toggle .toggle-icon::before,
+.pedaproject-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.pedaproject-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.pedaproject-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.pedaproject-toggle-content{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  padding-top:16px;
+}
+.pedaproject-toggle-content p{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 0 14px 0 !important;
+  text-align:justify !important;
+  text-justify:inter-word !important;
+  line-height:1.72 !important;
+}
+.pedaproject-toggle-content p:last-child{
+  margin-bottom:0 !important;
+}
+@media (max-width:900px){
+  .pedaproject-card .card-body{
+    padding-top:14px !important;
+  }
+  .pedaproject-content{
+    padding:18px !important;
+  }
+}
+
+/* Projet de recherche — version éditoriale */
+.researchproject-card{
+  overflow:hidden;
+}
+.researchproject-card .card-head{
+  display:none;
+}
+.researchproject-card .card-body{
+  display:block !important;
+  grid-template-columns:none !important;
+  gap:0 !important;
+  padding:18px 0 0 0 !important;
+}
+.researchproject-shell{
+  display:block !important;
+  width:100% !important;
+}
+.researchproject-content{
+  display:block !important;
+  min-width:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  background: rgba(248,250,252,.72);
+  border: 1px solid rgba(15,23,42,.06);
+  border-radius: 24px;
+  padding: 24px 26px !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65);
+}
+.researchproject-hero{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  margin: 2px 0 22px 0;
+}
+.researchproject-icon{
+  font-size: 2.1rem;
+  line-height: 1;
+  width: fit-content;
+}
+.researchproject-meta{
+  font-size: .98rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0;
+}
+.researchproject-title{
+  font-size: 1.56rem;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #111827;
+  margin: 0;
+  font-weight: 700;
+}
+.researchproject-toggle{
+  margin: 18px 0 0 0;
+  border-top: 1px solid rgba(15,23,42,.08);
+  padding-top: 16px;
+}
+.researchproject-toggle summary{
+  list-style:none;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:.9rem;
+  font-weight:600;
+  color:#64748b;
+}
+.researchproject-toggle summary::-webkit-details-marker{
+  display:none;
+}
+.researchproject-toggle .toggle-icon{
+  position:relative;
+  width:18px;
+  height:18px;
+  display:inline-block;
+  opacity:.8;
+}
+.researchproject-toggle .toggle-icon::before,
+.researchproject-toggle .toggle-icon::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:14px;
+  height:2px;
+  background:#64748b;
+  border-radius:999px;
+  transform:translate(-50%,-50%);
+  transition:transform .2s ease, opacity .2s ease;
+}
+.researchproject-toggle .toggle-icon::after{
+  transform:translate(-50%,-50%) rotate(90deg);
+}
+.researchproject-toggle[open] .toggle-icon::after{
+  opacity:0;
+}
+.researchproject-toggle-content{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  padding-top:16px;
+}
+.researchproject-toggle-content p{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+  margin:0 0 14px 0 !important;
+  text-align:justify !important;
+  text-justify:inter-word !important;
+  line-height:1.72 !important;
+}
+.researchproject-toggle-content p:last-child{
+  margin-bottom:0 !important;
+}
+@media (max-width:900px){
+  .researchproject-card .card-body{
+    padding-top:14px !important;
+  }
+  .researchproject-content{
+    padding:18px !important;
+  }
+}
+
+/* Bloc identité en bas de la barre latérale */
+.sidebar-identity{
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(15,23,42,.08);
+  display:grid;
+  gap:6px;
+}
+.sidebar-identity-name{
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #111827;
+  margin: 0;
+}
+.sidebar-identity-meta{
+  font-size: .86rem;
+  line-height: 1.45;
+  color: #64748b;
+  margin: 0;
+}
+
+
+/* Bloc identité sous la barre latérale */
+.sidebar-column{
+  position: sticky;
+  top: 28px;
+  align-self: start;
+  display: grid;
+  gap: 14px;
+}
+.sidebar{
+  position: static !important;
+  top: auto !important;
+}
+.sidebar-under{
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px 18px;
+  box-shadow: 0 4px 16px rgba(15,23,42,.03);
+}
+.sidebar-under-name{
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+.sidebar-under-meta{
+  font-size: .84rem;
+  line-height: 1.45;
+  color: #64748b;
+  margin: 0;
+}
+@media (max-width: 1100px){
+  .sidebar-column{
+    position: static;
+  }
+}
+
+
+/* Centrage du bloc identité sous la sidebar */
+.sidebar-under{
+  text-align: center;
+}
+.sidebar-under-name{
+  text-align: center;
+}
+.sidebar-under-meta{
+  text-align: center;
+}
+
+
+/* Langues parlées sur une seule ligne */
+.contact-card .contact-row.languages strong{
+  display:inline !important;
+  white-space:normal !important;
+}
+
+
+/* Justification réelle de l'introduction du bloc Projet et adéquation avec le poste */
+#fit .section-intro,
+#fit .section-intro p{
+  display:block !important;
+  width:100% !important;
+  max-width:none !important;
+}
+#fit .section-intro p{
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-break: normal;
+  overflow-wrap: normal;
+  margin: 0 !important;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+<div class="sidebar-column">
+<aside class="sidebar">
+<div class="brand">
+<div class="brand-mark"></div>
+<div>
+<h1>Présentation analytique</h1>
+<p>Version HTML locale et privée</p>
+</div>
+</div>
+<div class="nav-title">Navigation</div>
+<nav class="nav-list"><a class="nav-link active" href="#overview" rel="noopener noreferrer" target="_blank"><span>Vue d’ensemble</span><span class="num">01</span></a><a class="nav-link" href="#teaching"><span>Enseignement</span><span class="num">02</span></a><a class="nav-link" href="#research"><span>Recherche</span><span class="num">03</span></a><a class="nav-link" href="#collective"><span>Engagement collectif</span><span class="num">04</span></a><a class="nav-link" href="#fit"><span>Projet &amp; adéquation</span><span class="num">05</span></a></nav>
+<div class="sidebar-note">
+</div>
+</aside>
+<div class="sidebar-under">
+<p class="sidebar-under-name">Aziz CHTIOUI</p>
+<p class="sidebar-under-meta">Candidature MCF · IAE Tours · CNU 06</p>
+</div>
+</div>
+<main class="main">
+<section class="hero">
+<div class="hero-top"><div class="eyebrow">Candidature MCF · IAE Tours · CNU 06</div><div class="eyebrow eyebrow-secondary">Présentation analytique des travaux, ouvrages, articles, réalisations et activités</div></div>
+<div class="hero-grid"><div class="profile-card">
+<div class="profile-top">
+<div class="portrait"><img alt="Portrait d’Aziz Chtioui" src="data:image/jpeg;base64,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"/></div>
+<div>
+<div class="profile-role"></div>
+</div>
+</div>
+<div class="contact-heading">Informations de contact</div><div class="contact-list">
+<div class="contact-item"><div><span>Email</span><strong><a href="mailto:aziz.chtioui@univ-lyon3.fr">aziz.chtioui@univ-lyon3.fr</a></strong></div></div>
+<div class="contact-item"><div><span>Adresse</span><strong>Rue Roger Verlomme, 75003 Paris, France</strong></div></div>
+<div class="contact-item"><div><span>Langues parlées</span><strong>Français · Anglais · Arabe</strong></div></div>
+</div>
+<div class="skill-groups"><div class="skill-box"><div class="label">Bureautique</div><div>Maîtrise d’Excel, Word, PowerPoint, Canva</div></div><div class="skill-box"><div class="label">Logiciels</div><div>Nvivo, SPSS, ZOTERO</div></div><div class="skill-box"><div class="label">Pédagogie</div><div>Moodle, Wooclap, Miro, Outils IA, Conception de jeux éducatifs</div></div></div>
+</div><div class="hero-main">
+<h2>Aziz CHTIOUI</h2>
+<div class="role-stack"><div class="role-pill">Docteur en sciences de gestion (section 06) – spécialité RH</div><div class="role-pill">Ancien ATER à l’Université Jean Moulin Lyon 3</div><div class="role-pill">Chercheur au Laboratoire de recherche Magellan</div></div>
+<div class="stats"><div class="stat"><div class="value">405h</div><div class="label">Heures enseignées<br/>Licence · Master · CM/TD</div></div><div class="stat"><div class="value">3</div><div class="label">Articles FNEGE<br/>@GRH · RIPCO · M&amp;A</div></div><div class="stat"><div class="value">1</div><div class="label">Chapitre d’ouvrage</div></div><div class="stat"><div class="value">3</div><div class="label">Communications</div></div></div>
+<div class="hero-summary"><div class="hero-summary-heading">PRÉSENTATION SYNTHÉTIQUE :</div><p>Docteur en sciences de gestion (cotutelle Université Jean Moulin Lyon 3 – iaelyon School of Management / Université de Tunis – ISG Tunis), mes travaux s’inscrivent dans le champ de la santé au travail et portent principalement sur trois axes : <strong>bore-out</strong>, <strong>bien-être au travail</strong> et <strong>divertissement au travail</strong>. Parallèlement à mes travaux de recherche, j’ai occupé entre 2023 et 2025 le poste d’Attaché Temporaire d’Enseignement et de Recherche (ATER) à l’iaelyon School of Management où j’ai assuré des enseignements en Licence et Master (CM/TD) et j’ai assuré l’encadrement de mémoires.</p></div>
+</div></div>
+</section>
+<section class="overview-area" id="overview"><article class="section-panel overview-panel"><div class="section-subhead"><h2>Parcours académique</h2></div><article class="content-card">
+<div class="card-body"><div class="simple-formation-list">
+<article class="simple-formation-card">
+<span class="simple-formation-year">2015–2018</span>
+<h3 class="simple-formation-degree">Licence fondamentale en Management</h3>
+<p class="simple-formation-school">Institut des Hautes Études Commerciales de Carthage</p>
+<div class="simple-formation-meta"><p><strong>Mention :</strong> assez bien</p></div>
+</article>
+<article class="simple-formation-card">
+<span class="simple-formation-year">2018–2020</span>
+<h3 class="simple-formation-degree">Master recherche en Management des Ressources Humaines et Organisation</h3>
+<p class="simple-formation-school">Institut Supérieur de Gestion de Tunis</p>
+<div class="simple-formation-meta">
+<p><strong>Mémoire :</strong> Le syndrome du bore-out : une étude qualitative exploratoire</p>
+<p><strong>Direction :</strong> Pr. Lamia HECHICHE SALAH</p>
+<p><strong>Mention :</strong> très bien</p>
+</div>
+</article>
+<article class="simple-formation-card">
+<span class="simple-formation-year">2021–2025</span>
+<h3 class="simple-formation-degree">Doctorat en cotutelle en Sciences de Gestion</h3>
+<p class="simple-formation-school">Université Jean Moulin Lyon 3 &amp; Institut Supérieur de Gestion de Tunis</p>
+<div class="simple-formation-meta">
+<p><strong>Laboratoire :</strong> Laboratoire de recherche Magellan, École Doctorale 486</p>
+<p><strong>Thèse :</strong> L’influence ambivalente du divertissement au travail sur le bien-être des employés</p>
+<p><strong>Direction :</strong> Pr. Grégor BOUVILLE (iaelyon) ; Pr. Lamia HECHICHE SALAH (ISG Tunis)</p>
+<p><strong>Soutenance :</strong> soutenue publiquement le 05/12/2025</p>
+<div><p><strong>Jury :</strong></p>
+<ul>
+<li>Pr. Emmanuel ABORD DE CHATILLON (<u>Président</u>), Université Grenoble Alpes, France</li>
+<li>Pr. Nathalie COMMEIRAS (<u>Rapporteur</u>), Université de Montpellier, France</li>
+<li>Pr. Adnane MALEK (<u>Rapporteur</u>), Université de La Manouba, Tunisie</li>
+<li>Pr. Ewan OIRY (<u>Examinateur</u>), Université Jean Moulin Lyon 3, France</li>
+</ul></div>
+</div>
+</article>
+</div></div>
+</article></article><article class="section-panel overview-panel"><div class="section-subhead"><h2>Parcours professionnel</h2></div><article class="content-card"><div class="card-body"><div class="simple-professional-list">
+<article class="simple-professional-card">
+<span class="simple-professional-year">janv. 2021 – oct. 2021</span>
+<h3 class="simple-professional-role">Chargé de recrutement IT</h3>
+<p class="simple-professional-org">Néo-Soft Groupe</p>
+<div class="simple-professional-meta">
+<p><strong>Responsabilités principales :</strong></p>
+<ul>
+<li>Recueil et définition des besoins avec l’équipe commerciale</li>
+<li>Sourcing (jobboards) et préqualifications téléphoniques</li>
+<li>Conduite d’entretiens et suivi des candidatures</li>
+</ul>
+</div>
+</article>
+<article class="simple-professional-card">
+<span class="simple-professional-year">janv. 2023 – mars 2023</span>
+<h3 class="simple-professional-role">Enseignant en qualité de vacataire</h3>
+<p class="simple-professional-org">Université Jean Moulin Lyon 3 · Campus de Bourg-en-Bresse</p>
+<div class="simple-professional-meta">
+<p><strong>Responsabilités principales :</strong></p>
+<ul>
+<li>Enseignements en Licence (TD)</li>
+</ul>
+</div>
+</article>
+<article class="simple-professional-card">
+<span class="simple-professional-year">sept. 2023 – août 2025</span>
+<h3 class="simple-professional-role">Attaché Temporaire d’Enseignement et de Recherche (ATER)</h3>
+<p class="simple-professional-org">Université Jean Moulin Lyon 3 · iaelyon School of Management</p>
+<div class="simple-professional-meta">
+<p><strong>Responsabilités principales :</strong></p>
+<ul>
+<li>Enseignements en Licence et Master (CM/TD)</li>
+<li>Conception et animation pédagogique (supports, évaluations, suivi des étudiants)</li>
+<li>Encadrement et suivi de mémoires</li>
+</ul>
+</div>
+</article>
+</div></div></article></article></section>
+<section class="section-panel" id="teaching">
+<div class="section-head"><div><h2>Enseignement</h2></div></div>
+<div class="section-intro"><p>Ma candidature au poste de Maître de conférences à L’IAE Tours s’inscrit dans la continuité de mon parcours en gestion des ressources humaines. Mes activités d’enseignement (en Licence et en Master) ainsi que mes travaux de recherche, me semblent en adéquation avec plusieurs des attentes exprimées dans la fiche de poste. Dans la perspective d'une éventuelle intégration au sein de votre établissement, je présente ci-dessous les contributions que je suis en mesure d'apporter aux missions d’enseignement, à la dynamique scientifique de VALLOREM, ainsi qu’à la vie collective de l’établissement.</p></div>
+<div class="teaching-summary-cards">
+<article class="teaching-summary-card">
+<span class="teaching-summary-number">3</span>
+<span class="teaching-summary-label">années d’expérience dans l’enseignement supérieur</span>
+</article>
+<article class="teaching-summary-card">
+<span class="teaching-summary-number">405 h</span>
+<span class="teaching-summary-label">d’enseignement assurées</span>
+</article>
+<article class="teaching-summary-card">
+<span class="teaching-summary-number">Licence &amp; Master</span>
+<span class="teaching-summary-label">niveaux d’intervention</span>
+</article>
+</div>
+<article class="content-card table-card" id="vacataire">
+<div class="card-head"><h3 class="card-title">Année universitaire 2022-2023 – Enseignant en qualité de vacataire</h3></div>
+<div class="card-body"><p class="institution">Université Jean Moulin Lyon 3 - Campus de Bourg-en-Bresse</p><div class="table-wrap"><table>
+<colgroup><col style="width: 19%"/><col style="width: 10%"/><col style="width: 37%"/><col style="width: 12%"/><col style="width: 11%"/><col style="width: 11%"/></colgroup>
+<thead>
+<tr class="header"><th><strong>Matière</strong></th><th><strong>Langue</strong></th><th><strong>Niveau</strong></th><th><strong>Groupes</strong></th><th><strong>CM</strong></th><th><strong>TD</strong></th></tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sociologie générale</td>
+<td>Français</td>
+<td>2<sup>e</sup> année Licence Gestion, parcours MSH</td>
+<td>1 groupe</td>
+<td></td>
+<td>15 h</td>
+</tr>
+<tr class="even">
+<td colspan="4"><strong>Nombre d’heures totales enseignées
+(2022-2023)</strong></td>
+<td colspan="2"><strong>15 heures</strong></td>
+</tr>
+</tbody>
+</table></div></div>
+</article><article class="content-card table-card" id="ater1">
+<div class="card-head"><h3 class="card-title">Année universitaire 2023-2024 – ATER</h3></div>
+<div class="card-body"><p class="institution">Université Jean Moulin Lyon 3 - iaelyon School of Management</p><div class="table-wrap"><table>
+<colgroup><col style="width: 19%"/><col style="width: 10%"/><col style="width: 37%"/><col style="width: 12%"/><col style="width: 11%"/><col style="width: 11%"/></colgroup>
+<thead>
+<tr class="header"><th><strong>Matière</strong></th><th><strong>Langue</strong></th><th><strong>Niveau</strong></th><th><strong>Groupes</strong></th><th><strong>CM</strong></th><th><strong>TD</strong></th></tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comprendre les individus et les organisations</td>
+<td>Français</td>
+<td>Master 1 Ressources Humaines et Organisation (formation initiale et
+en alternance)</td>
+<td>2 groupes</td>
+<td>21 h / groupe</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Encadrement</td>
+<td>Français</td>
+<td>Master 1 Ressources Humaines et Organisation (formation en
+alternance)</td>
+<td>2 étudiants</td>
+<td>20 h</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Sociologie du travail</td>
+<td>Français</td>
+<td>3<sup>e</sup> année Licence Gestion et Management</td>
+<td>2 groupes</td>
+<td></td>
+<td>8h / groupe</td>
+</tr>
+<tr class="even">
+<td>Fondamentaux de la GRH</td>
+<td>Français</td>
+<td>3<sup>e</sup> année Licence Gestion et Management</td>
+<td>8 groupes</td>
+<td></td>
+<td>12 h / groupe</td>
+</tr>
+<tr class="odd">
+<td>Sociologie générale</td>
+<td>Français</td>
+<td>2<sup>e</sup> année Licence Gestion et Management</td>
+<td>2 groupes</td>
+<td></td>
+<td>9h / groupe</td>
+</tr>
+<tr class="even">
+<td colspan="4"><strong>Nombre d’heures totales enseignées
+(2024-2025)</strong></td>
+<td colspan="2"><strong>192 heures</strong></td>
+</tr>
+</tbody>
+</table></div></div>
+</article><article class="content-card table-card" id="ater2">
+<div class="card-head"><h3 class="card-title">Année universitaire 2024-2025 – ATER</h3></div>
+<div class="card-body"><p class="institution">Université Jean Moulin Lyon 3 - iaelyon School of Management</p><div class="table-wrap"><table>
+<colgroup><col style="width: 19%"/><col style="width: 10%"/><col style="width: 37%"/><col style="width: 12%"/><col style="width: 11%"/><col style="width: 11%"/></colgroup>
+<thead>
+<tr class="header"><th><strong>Matière</strong></th><th><strong>Langue</strong></th><th><strong>Niveau</strong></th><th><strong>Groupes</strong></th><th><strong>CM</strong></th><th><strong>TD</strong></th></tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Encadrement</td>
+<td>Français</td>
+<td>Master 2 Ressources Humaines et Organisation (formation en
+alternance)</td>
+<td>2 étudiants</td>
+<td>20 h</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Comprendre les individus et les organisations</td>
+<td>Français</td>
+<td>Master 1 Ressources Humaines et Organisation (formation initiale et
+en alternance)</td>
+<td>2 groupes</td>
+<td>21 h / groupe</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Sociologie du travail</td>
+<td>Français</td>
+<td>3<sup>e</sup> année Licence Gestion et Management</td>
+<td>1 groupe</td>
+<td></td>
+<td>9 h</td>
+</tr>
+<tr class="even">
+<td>Fondamentaux de la GRH</td>
+<td>Français</td>
+<td>2<sup>e</sup> année Licence Gestion et Management</td>
+<td>6 groupes</td>
+<td></td>
+<td>15 h / groupe</td>
+</tr>
+<tr class="odd">
+<td>Sociologie générale</td>
+<td>Français</td>
+<td>1<sup>re</sup> année Licence Gestion, parcours MSH</td>
+<td>5 groupes</td>
+<td></td>
+<td>7,5 h/ groupe</td>
+</tr>
+<tr class="even">
+<td colspan="4"><strong>Nombre d’heures totales enseignées
+(2023-2024)</strong></td>
+<td colspan="2"><strong>198,5 heures</strong></td>
+</tr>
+</tbody>
+</table></div></div>
+</article>
+<article class="content-card" id="principmoda">
+<div class="card-head">
+<h3 class="card-title">Les principales modalités pédagogiques des enseignements assurés</h3>
+</div>
+<div class="card-body">
+<div class="pedagogy-accordion">
+<details class="pedagogy-item">
+<summary>
+<div>
+<div class="pedagogy-title">Comprendre les individus et les organisations</div>
+<div class="pedagogy-meta">RESPONSABLE DU COURS · M1</div>
+</div>
+<span class="pedagogy-action"><span class="pedagogy-action-text">Afficher</span><span aria-hidden="true" class="pedagogy-icon"></span></span>
+</summary>
+<div class="pedagogy-content">
+<div class="pedagogy-content-inner">
+<p>Les séances reposent sur une alternance entre apports théoriques,
+études de cas, jeux de rôle, simulations et débats, afin de favoriser
+une compréhension concrète des notions et leur mobilisation dans des
+situations proches des réalités organisationnelles. Je veille
+particulièrement à rendre les contenus accessibles et à accompagner
+l’appropriation progressive de concepts parfois abstraits.</p>
+<p>Chaque séance s’ouvre sur un quiz Wooclap que je conçois moi-même,
+utilisé comme un temps d’activation pédagogique permettant de réactiver
+les acquis, de susciter l’attention et d’engager les étudiants dans une
+dynamique participative. Entre la troisième et la cinquième séance, les
+étudiants réalisent une présentation orale sur un thème en lien avec le
+cours, dans le but de renforcer leurs capacités d’analyse,
+d’argumentation et de prise de recul critique.</p>
+<p>Les dispositifs mis en place ont suscité des retours positifs de la
+part des étudiants quant à la clarté du cours, son caractère interactif
+et la qualité de l’accompagnement pédagogique. <a href="https://drive.google.com/file/d/1LXv8_CcXyrO-yK09lxq5ipsP8JH3OXOO/view?usp=sharing">(Lien
+vers les retours des étudiants).</a></p>
+<p>L’évaluation finale, que je construis, combine plusieurs formats
+(QCM, étude de cas, questions courtes et exercice ludique sous forme de
+mots fléchés) afin d’apprécier à la fois la compréhension des notions,
+la capacité d’analyse de situations organisationnelles et la
+mobilisation pertinente des concepts.</p>
+</div>
+</div>
+</details>
+<details class="pedagogy-item">
+<summary>
+<div>
+<div class="pedagogy-title">Fondamentaux de la GRH</div>
+<div class="pedagogy-meta">CHARGÉ DE TD · L2 &amp; L3</div>
+</div>
+<span class="pedagogy-action"><span class="pedagogy-action-text">Afficher</span><span aria-hidden="true" class="pedagogy-icon"></span></span>
+</summary>
+<div class="pedagogy-content">
+<div class="pedagogy-content-inner">
+<p>Les études de cas, élaborées par le chargé de cours, sont
+transmises aux étudiants en amont de chaque séance de TD. En ouverture
+de séance, je propose une courte phase de révision destinée à réactiver
+les notions essentielles, puis je présente le cas et explicite les
+questions qui l’accompagnent. Les étudiants travaillent ensuite en
+petits groupes, tandis que je les accompagne dans leur réflexion en
+répondant à leurs questions et en soutenant leur raisonnement. Avant la
+fin de la séance, leurs productions sont déposées sur Moodle et font
+l’objet d’une évaluation systématique. Chaque TD s’achève par un quiz
+Wooclap que je conçois, afin de vérifier la compréhension des pratiques
+RH abordées et de prolonger la dynamique participative. La séance
+suivante s’ouvre sur une correction collective du TD précédent.</p>
+<p>En parallèle, les étudiants mènent un projet collectif articulé à la
+réalité des pratiques professionnelles. Par groupes, ils sélectionnent
+une organisation, recueillent des informations auprès de professionnels
+des ressources humaines, puis rédigent un rapport d’analyse mettant en
+regard les pratiques observées et les notions étudiées en cours. Ce
+travail donne lieu à une restitution orale chronométrée, suivie d’un
+échange avec le groupe, permettant d’évaluer conjointement la qualité de
+l’analyse, la capacité de synthèse et les compétences de
+communication.</p>
+</div>
+</div>
+</details>
+<details class="pedagogy-item">
+<summary>
+<div>
+<div class="pedagogy-title">Sociologie du travail</div>
+<div class="pedagogy-meta">CHARGÉ DE TD · L3</div>
+</div>
+<span class="pedagogy-action"><span class="pedagogy-action-text">Afficher</span><span aria-hidden="true" class="pedagogy-icon"></span></span>
+</summary>
+<div class="pedagogy-content">
+<div class="pedagogy-content-inner">
+<p>Les TD s’appuient sur des études de cas en lien direct avec les
+thèmes traités en cours magistral, à partir de supports proposés par le
+chargé de cours. En séance, les étudiants les analysent en petits
+groupes et mobilisent les notions de sociologie du travail afin
+d’interpréter des situations concrètes.</p>
+<p>En parallèle, je sélectionne des articles scientifiques accessibles,
+directement en résonance avec les thèmes abordés. Les étudiants en
+présentent les idées essentielles, s’exercent à la vulgarisation des
+résultats et en discutent collectivement en séance. Cette démarche vise
+à les familiariser progressivement avec la littérature académique, tout
+en renforçant leur capacité à articuler apports de la recherche et
+compréhension des réalités professionnelles.</p>
+</div>
+</div>
+</details>
+<details class="pedagogy-item">
+<summary>
+<div>
+<div class="pedagogy-title">Sociologie générale</div>
+<div class="pedagogy-meta">CHARGÉ DE TD · L1 &amp; L2</div>
+</div>
+<span class="pedagogy-action"><span class="pedagogy-action-text">Afficher</span><span aria-hidden="true" class="pedagogy-icon"></span></span>
+</summary>
+<div class="pedagogy-content">
+<div class="pedagogy-content-inner">
+<p>Les TD s’appuient sur des études de cas proposées par le chargé de cours, issues de l’ouvrage <em>Le socio-manager</em> (Boussard et al., 2004). Je présente une synthèse de ces cas dans mes supports de cours afin d’en clarifier les enjeux et de rendre les concepts plus accessibles aux étudiants.</p>
+<p>En début de séance, je présente la notion étudiée ainsi que le cadre
+d’analyse mobilisé, puis les étudiants travaillent en groupes sur les
+questions associées au cas. Je circule entre les groupes pour
+accompagner leur raisonnement, répondre à leurs questions et les aider à
+mobiliser les concepts de manière pertinente. Les productions sont
+déposées sur Moodle en fin de séance et font ensuite l’objet d’une
+évaluation.</p>
+<p>La séance suivante débute par un quiz Wooclap que je conçois pour réactiver les acquis avant l’introduction d’un nouveau cas. Enfin, comme
+l’évaluation finale (élaborée par le chargé de cours) prend la forme
+d’un QCM, je consacre la dernière séance à une révision globale : je
+propose un QCM d’entraînement couvrant l’ensemble des notions abordées,
+suivi d’une correction collective et d’un temps d’auto-évaluation
+destiné à aider les étudiants à repérer leurs acquis et les points
+qu’ils doivent encore approfondir.</p>
+</div>
+</div>
+</details>
+<details class="pedagogy-item">
+<summary>
+<div>
+<div class="pedagogy-title">Encadrement de mémoires</div>
+<div class="pedagogy-meta">M1 &amp; M2 · 4 MÉMOIRES</div>
+</div>
+<span class="pedagogy-action"><span class="pedagogy-action-text">Afficher</span><span aria-hidden="true" class="pedagogy-icon"></span></span>
+</summary>
+<div class="pedagogy-content">
+<div class="pedagogy-content-inner">
+<p>Dans le cadre de mes activités d’enseignement, j’ai assuré le
+suivi d’une vingtaine d’étudiants en qualité d’enseignant référent pour
+leur stage de fin de licence (L3), incluant la lecture et l’évaluation
+de leurs rapports. J’ai également encadré des mémoires en Master 1 et en
+Master 2. Cet accompagnement a pour objectif d’aider les étudiants à
+construire un travail à la fois structuré, cohérent et
+méthodologiquement rigoureux, en articulant les exigences académiques
+aux problématiques issues du terrain.</p>
+<p>Mon accompagnement couvre l’ensemble des étapes du mémoire :
+définition du sujet, formulation de la problématique, élaboration du
+plan et du cadre théorique, choix des méthodes de collecte et d’analyse
+des données, traitement des résultats, rédaction et préparation de la
+soutenance. Des points de suivi réguliers permettent de repérer les
+difficultés rencontrées, qu’elles soient méthodologiques, analytiques ou
+rédactionnelles, et d’ajuster progressivement le travail. Des échanges
+avec les tuteurs en entreprise sont également mis en place afin de
+garantir la cohérence entre les attendus universitaires et les enjeux
+professionnels. Le suivi administratif est enfin consigné sur la
+plateforme LÉA, à travers des comptes rendus et des évaluations
+intermédiaires.</p>
+<p>Au total, j’ai encadré quatre mémoires : deux en Master 1 (2023-2024)
+et deux en Master 2 (2024-2025). J’ai par ailleurs pris part à plusieurs
+soutenances en tant que membre de jury, contribuant à l’évaluation des
+travaux et à la formulation de retours pédagogiques auprès des
+étudiants.</p>
+</div>
+</div>
+</details>
+</div>
+</div>
+</article>
+</section>
+<section class="section-panel" id="research">
+<div class="section-head"><div><h2>Recherche</h2></div></div>
+<div class="section-intro"><p>Mes travaux de recherche, issus de mon mémoire de Master sur le
+bore-out et de ma thèse sur le bien-être et le divertissement au
+travail, ont donné lieu à des communications, à des articles publiés,
+ainsi qu’à une contribution à un ouvrage collectif. Les productions sont
+listées et détaillées ci-dessous.</p></div>
+<article class="content-card">
+<div class="card-head"><h3 class="card-title">Mastère de recherche</h3></div>
+<div class="card-body">
+<p><strong>Titre du mémoire :</strong> Le syndrome du bore-out : une étude qualitative exploratoire</p>
+<p><strong>Date de soutenance :</strong> 28/12/2020</p>
+<p><strong>Mention :</strong> Très bien</p>
+<p><strong>Encadrant :</strong> Mme Lamia Hechiche, Professeure des Universités, ISG de Tunis</p>
+<details class="research-summary-toggle">
+<summary><span aria-hidden="true" class="toggle-icon"></span>Afficher le résumé</summary>
+<div class="research-summary-content">
+<p><strong>Résumé :</strong> Dans un environnement de travail caractérisé par de nombreuses contraintes telles que le dénigrement du facteur humain, la déconstruction des filières d’avancement, la précarité de l’emploi et les périodes de restructuration, différents troubles sont progressivement apparus dans le monde du travail. Récemment, un nouveau trouble a également vu le jour : celui du bore-out appelé aussi l’épuisement professionnel par l’ennui. Ce concept est décrit comme un phénomène totalement silencieux et difficilement détectable.</p>
+<p>L’objectif de cette recherche est de comprendre en profondeur comment un individu parvient à une situation de bore-out. À cette fin, une étude qualitative exploratoire, menée auprès de 16 répondants, met en évidence plusieurs déterminants majeurs à l’origine du bore-out au travail, parmi lesquels figurent la sous-charge de travail, les tâches simples dénuées d’intérêt, la monotonie due au caractère répétitif des tâches, l’inadéquation entre les tâches confiées et les diplômes et/ou l’expérience, l’absence de nouveauté ou d’évolution dans la carrière, ainsi que l’absence d’autonomie voire de défis à relever.</p>
+</div>
+</details>
+</div>
+</article>
+<article class="content-card">
+<div class="card-head"><h3 class="card-title">Thèse de doctorat</h3></div>
+<div class="card-body">
+<p><strong>Titre de la thèse :</strong> L’influence ambivalente du divertissement au travail sur le bien-être des employés</p>
+<p><strong>Date de soutenance :</strong> 05/12/2020</p>
+<p><strong>Directeurs de thèse :</strong> M. Grégor Bouville, Professeur des Universités, iaelyon School of Management &amp; Mme Lamia Hechiche, Professeure des Universités, ISG de Tunis</p>
+<details class="research-summary-toggle">
+<summary><span aria-hidden="true" class="toggle-icon"></span>Afficher le résumé</summary>
+<div class="research-summary-content">
+<p><strong>Résumé :</strong> Aujourd’hui, plus que jamais, les Directions des Ressources Humaines se trouvent dans l’obligation de se préoccuper davantage du bien-être des employés pour atteindre et maintenir des niveaux de productivité concurrentiels. Dans cette perspective, de nombreuses entreprises ont mis l’accent sur la promotion du divertissement au travail comme un levier stratégique pour favoriser le bien-être au travail.</p>
+<p>Cependant, contre toute attente, certaines recherches dénoncent un aspect plus sombre de ce phénomène. Le divertissement au travail loin d’être un phénomène purement négatif ou positif, est plutôt à l’origine d’une série de résultats pouvant être potentiellement bénéfiques ou néfastes. Notre recherche vise donc à éclairer l’ambivalence du divertissement au travail sur le bien-être des employés.</p>
+<p>Pour ce faire, deux théories complémentaires ont été mobilisées : la théorie des besoins psychologiques, qui s’inscrit dans une approche eudémonique du bien-être, et la théorie de l’évaluation cognitive, davantage ancrée dans une approche hédonique centrée sur les ressentis affectifs. L’articulation de ces deux cadres théoriques permet ainsi d’adopter une vision intégrée du bien-être, en cohérence avec notre recherche qui se situe à la croisée des approches eudémonique et hédonique.</p>
+<p>Afin d’atteindre notre objectif, nous avons opté pour une étude de cas unique portant sur une entreprise multinationale du secteur informatique implantée en Tunisie. Dans une optique de bien-être au travail, cette entreprise organise chaque année près d’une centaine d’activités divertissantes pour ses 1400 employés. Pour comprendre en profondeur l’influence ambivalente du divertissement au travail sur le bien-être des employés nous avons mobilisé trois sources de collecte de données : l’observation non participante, l’analyse documentaire et les entretiens semi-directifs. Cette triangulation des données a enrichi notre analyse et a permis une compréhension approfondie du phénomène étudié.</p>
+</div>
+</details>
+</div>
+</article><div class="research-summary-cards">
+<article class="research-summary-card">
+<span class="research-summary-number">3</span>
+<span class="research-summary-label">Articles FNEGE</span>
+</article>
+<article class="research-summary-card">
+<span class="research-summary-number">1</span>
+<span class="research-summary-label">Chapitre d’ouvrage</span>
+</article>
+<article class="research-summary-card">
+<span class="research-summary-number">3</span>
+<span class="research-summary-label">Communications</span>
+</article>
+</div>
+<article class="content-card table-card">
+<div class="card-head"><h3 class="card-title">Articles scientifiques</h3></div>
+<div class="card-body"><div class="article-summary-accordion"><details class="article-summary-item"><summary><div class="article-summary-datecol"><div class="article-summary-year">2026</div><div class="article-summary-rank">FNEGE 4</div></div><div class="article-summary-citation"><strong>Chtioui, A</strong>., Hechiche Salah, L. &amp; Bouville, G.
+(2026), « Le divertissement au travail : un obstacle à la cohésion de
+groupe », <em><strong>Management &amp; Avenir.</strong></em></div><div class="article-summary-action"><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></div></summary><div class="article-summary-expand"><div class="article-summary-expand-inner"><p class="article-summary-link"><a href="https://managementetavenir.fr/article/le-divertissement-au-travail-un-obstacle-a-la-cohesion-de-groupe/" rel="noopener noreferrer" target="_blank">(Lien vers l’article)</a></p>
+<div class="article-summary-detail-grid">
+<section class="article-summary-detail-block">
+<h4>Contexte de la publication</h4>
+<p>Cet article est issu de ma thèse portant sur le divertissement au
+travail et le bien-être des employés. Au cours de l’analyse des données
+qualitatives recueillies, la thématique de la cohésion de groupe s’est
+imposée comme particulièrement saillante. Le papier explore ainsi la
+manière dont les activités divertissantes peuvent, paradoxalement,
+constituer un frein à la cohésion entre collègues. L’article a été
+soumis à <em>Management &amp; Avenir</em> le 13 février 2025, révisé à
+la suite d’un premier tour d’évaluation le 16 juillet 2025, puis accepté
+pour publication le 30 octobre 2025.</p>
+</section>
+<section class="article-summary-detail-block">
+<h4>Quote-part de participation des auteurs</h4>
+<ul>
+<li><p><strong>A. CHTIOUI</strong> : Collecte et analyse des données,
+(ré)écriture du manuscrit et rédaction des rapports aux
+évaluateurs.</p></li>
+<li><p>L. HECHICHE SALAH : Aide à l'accès au terrain, relecture et amélioration des différentes versions du texte, accompagnement dans la réduction du nombre de caractères du manuscrit.</p></li>
+<li><p>G. BOUVILLE : Relecture critique et accompagnement
+méthodologique.</p></li>
+</ul>
+</section>
+</div>
+</div></div></details><details class="article-summary-item"><summary><div class="article-summary-datecol"><div class="article-summary-year">2024</div><div class="article-summary-rank">FNEGE 3</div></div><div class="article-summary-citation"><strong>Chtioui, A</strong>., Hechiche Salah, L. &amp; Bouville, G.
+(2024), « Les causes organisationnelles du « bore-out » : une étude
+exploratoire dans le secteur privé en Tunisie », <em><strong>Revue
+internationale de psychosociologie et de gestion des comportements
+organisationnels-RIPCO</strong></em>, 83, 55-84.</div><div class="article-summary-action"><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></div></summary><div class="article-summary-expand"><div class="article-summary-expand-inner"><p class="article-summary-link"><a href="https://shs.cairn.info/revue-internationale-de-psychosociologie-de-gestion-des-comportements-organisationnels-2024-83-page-55?lang=fr" rel="noopener noreferrer" target="_blank">(Lien vers l’article)</a></p>
+<div class="article-summary-detail-grid">
+<section class="article-summary-detail-block">
+<h4>Contexte de la publication</h4>
+<p>Cet article est issu de mon mémoire de master recherche portant sur le concept de bore-out dans le contexte tunisien. Il a d’abord fait l’objet d’une communication au 32ᵉ Congrès de l’AGRH (Paris 2021) et les échanges avec les évaluateurs et les participants ayant permis d’enrichir et d’approfondir la réflexion. Le manuscrit a ensuite été révisé et soumis à la Revue <em>RIPCO</em> le 11 mars 2023. À la suite de trois évaluations externes, des révisions majeures ont été demandées le 10 juillet 2023, suivies d’un second tour de révisions mineures, avant son acceptation finale le 7 juin 2024. À la demande de la revue, l’article a également été traduit en anglais pour publication dans la version anglophone de <em>RIPCO</em>.</p>
+</section>
+<section class="article-summary-detail-block">
+<h4>Quote-part de participation des auteurs</h4>
+<ul>
+<li><p><strong>A. CHTIOUI</strong> : Collecte et analyse des données,
+(ré)écriture du manuscrit et rédaction des rapports aux évaluateurs
+ainsi que la traduction de l’article en anglais.</p></li>
+</ul><ul>
+<li><p>L. HECHICHE SALAH : Relecture et amélioration des différentes versions du papier ainsi que rédaction des réponses aux évaluateurs.</p></li>
+<li><p>G. BOUVILLE : Relecture critique et enrichissement de la
+discussion de la recherche.</p></li>
+</ul>
+</section>
+</div>
+</div></div></details><details class="article-summary-item"><summary><div class="article-summary-datecol"><div class="article-summary-year">2022</div><div class="article-summary-rank">FNEGE 3</div></div><div class="article-summary-citation"><strong>Chtioui, A</strong>., Hechiche Salah, L. &amp; Ben Othmane,
+S. (2022), « Le bore-out ou l’épuisement professionnel par l’ennui : un
+corolaire à la souffrance au travail », <em><strong>@GRH</strong></em>,
+44, 105-131.</div><div class="article-summary-action"><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></div></summary><div class="article-summary-expand"><div class="article-summary-expand-inner"><p class="article-summary-link"><a href="https://shs.cairn.info/revue-agrh1-2022-3-page-105?lang=fr" rel="noopener noreferrer" target="_blank">(Lien vers l’article)</a></p>
+<div class="article-summary-detail-grid">
+<section class="article-summary-detail-block">
+<h4>Contexte de la publication</h4>
+<p>Cet article est issu de mon mémoire de master recherche portant sur
+concept de bore-out dans le contexte tunisien. La question de la
+souffrance au travail est apparue de manière récurrente lors de
+l’analyse des entretiens. Ainsi, nous avons soumis une communication sur
+ce thème au congrès de l’AGRH (Brest, 2022). Celle-ci a été distinguée
+par le comité scientifique parmi les meilleures communications du
+colloque, ce qui nous a permis de bénéficier d’une proposition de
+publication dans la revue <em>@GRH</em>. Après avoir intégré les
+remarques des évaluateurs, la communication a été retenue pour
+publication.</p>
+</section>
+<section class="article-summary-detail-block">
+<h4>Quote-part de participation des auteurs</h4>
+<ul>
+<li><p><strong>A. CHTIOUI</strong> : Collecte et analyse des données,
+rédaction et réécriture du manuscrit.</p></li>
+<li><p>L. HECHICHE SALAH : Idée de l’article, relecture et amélioration
+des différentes versions, rédaction des réponses aux
+évaluateurs.</p></li>
+<li><p>S. BEN OTHMANE : Relecture de la partie théorique liée à la souffrance au travail.</p></li>
+</ul>
+</section>
+</div>
+</div></div></details></div></div>
+</article>
+<div class="book-chapter-outer">
+<h3 class="book-chapter-outer-title">Chapitre d’ouvrage</h3>
+<div class="book-chapter-inner-stack"><article class="content-card book-chapter-card">
+<div class="card-body">
+<details class="book-chapter-item">
+<summary>
+<div class="book-chapter-yearcol">
+<div class="book-chapter-year">2025</div>
+</div>
+<div class="book-chapter-ref">
+<p><strong>Chtioui, A</strong>., Hechiche Salah, L. &amp; Bouville, G. (2025), « Bore-out ou épuisement professionnel par l'ennui : démystification et immersion dans un phénomène en gestation », Dans N. Commeiras, E. Abord de Chatillon, T. Chakor &amp; P. Moulette (dirs.), Mutations du travail et santé au travail : enjeux de société et de management. Editions VUIBERT-AGRH. <a href="https://www.vuibert.fr/livre/9782311415087-mutations-du-travail-et-sante-au-travail-enjeux-de-societe-et-de-management">(Lien vers l’ouvrage).</a></p>
+</div>
+<div class="book-chapter-action">
+<span>Afficher</span>
+<span aria-hidden="true" class="toggle-icon"></span>
+</div>
+</summary>
+<div class="book-chapter-expand">
+<div class="book-chapter-expand-inner">
+<div class="book-chapter-detail-grid">
+<section class="book-chapter-detail-block">
+<h4>Contexte de la publication</h4>
+<p>Cet ouvrage collectif est issu des travaux du groupe de recherche thématique « Santé au travail » de l’AGRH. Le chapitre d’ouvrage que nous avons proposé est une synthèse de deux articles que nous avons précédemment publiés sur le concept de bore-out : le premier dans la revue <em>@GRH</em> en 2022 et le second dans la revue <em>RIPCO</em> en 2024. Cette synthèse a toutefois fait l'objet d'une reformulation complète.</p>
+</section>
+<section class="book-chapter-detail-block">
+<h4>Quote-part de participation des auteurs</h4>
+<ul>
+<li><p><strong>A. CHTIOUI</strong> : Synthèse des travaux antérieurs et
+rédaction du chapitre d’ouvrage.</p></li>
+<li><p>L. HECHICHE SALAH : Relecture approfondie et mise en conformité
+du chapitre selon les consignes aux auteurs.</p></li>
+<li><p>G. BOUVILLE : Relecture du chapitre et mise au point
+finale.</p></li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+</details>
+</div>
+</article>
+</div></div>
+<article class="content-card table-card">
+<div class="card-head"><h3 class="card-title">Communications</h3></div>
+<div class="card-body"><div class="communication-stack">
+<article class="communication-card">
+<div class="communication-year">2024</div>
+<div class="communication-main">
+<div class="communication-ref"><p><strong>Chtioui, A</strong>., Hechiche Salah, L. &amp; Bouville,
+G. (2024), « Le divertissement au travail : catalyseur et/ou obstacle à
+la cohésion de groupe ? »</p></div>
+<div class="communication-note"><p>Cette communication a été substantiellement retravaillée et
+enrichie puis soumise et acceptée pour publication dans la revue
+<em>Management &amp; Avenir</em>.</p></div>
+</div>
+<div class="communication-event">Congrès de l’AGRH</div>
+</article>
+<article class="communication-card">
+<div class="communication-year">2022</div>
+<div class="communication-main">
+<div class="communication-ref"><p><strong>Chtioui, A</strong>., Hechiche Salah, L. &amp; Ben
+Othmane, S. (2022), « Le bore-out ou l’épuisement professionnel par
+l’ennui : un corolaire à la souffrance au travail »</p></div>
+<div class="communication-note"><p>Cette communication a été retenue parmi les meilleures et
+publiée, après processus de sélection et révision selon les
+recommandations des évaluateurs, dans le numéro spécial de la revue
+<em>@GRH</em>.</p></div>
+</div>
+<div class="communication-event">Congrès de l’AGRH</div>
+</article>
+<article class="communication-card">
+<div class="communication-year">2021</div>
+<div class="communication-main">
+<div class="communication-ref"><p><strong>Chtioui A</strong>. et Hechiche Salah L., (2021), « Le
+bore-out : quand ennui et épuisement professionnel vont de « pair ». Une
+compréhension en profondeur d’un phénomène en gestation »</p></div>
+<div class="communication-note"><p>Cette communication a été substantiellement retravaillée et
+enrichie puis soumise et acceptée pour publication dans la revue
+<em>RIPCO</em>.</p></div>
+</div>
+<div class="communication-event">Congrès de l’AGRH</div>
+</article>
+</div></div>
+</article>
+</section>
+<section class="section-panel" id="collective">
+<div class="section-head"><div><h2>Engagement collectif</h2></div></div>
+<div class="section-intro"><p>L’activité de l’enseignant-chercheur comprend, outre l’enseignement
+et la recherche, une participation aux missions institutionnelles de
+l’université et du laboratoire. Cette section présente les principales
+activités institutionnelles auxquelles j’ai contribué au cours de mon
+parcours.</p></div>
+<div class="collective-feature-grid"><article class="content-card project-card comptoir-card variant-hero">
+<div class="card-head"><h3 class="card-title">Projet « Le comptoir des jeux » 🎲</h3></div>
+<div class="card-body"><div class="comptoir-layout"><div class="comptoir-content"><div class="comptoir-hero">
+<div class="comptoir-icon">🎲</div>
+<p class="comptoir-meta-line">2025 · Labo Magellan · iaelyon</p>
+<h3 class="comptoir-hero-title">Projet « Le comptoir des jeux »</h3>
+</div>
+<details class="comptoir-toggle">
+<summary><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></summary>
+<div class="comptoir-toggle-content"><p>J’ai initié, au sein du laboratoire Magellan (iaelyon School of
+Management), le projet « Le Comptoir des jeux ». Celui-ci consiste à
+aménager, dans la salle de réunion du laboratoire, un espace dédié aux
+jeux de société (Uno, dominos, jeux de cartes, etc.), afin d’offrir aux
+doctorants un lieu propice au temps de pause, de détente et de
+convivialité.</p><p>Ce projet vise à favoriser les échanges informels entre doctorants,
+en dehors des seuls temps académiques, et à contribuer ainsi à une
+atmosphère de travail plus conviviale au sein du laboratoire. Un tel
+dispositif peut encourager les interactions spontanées, soutenir les
+dynamiques collectives et renforcer le sentiment d’appartenance, sans
+pour autant instaurer de contrainte de participation.</p><p>Sur le plan opérationnel, j’ai assuré la conception du projet, sa
+formalisation, sa présentation à l’administration du laboratoire ainsi
+que les échanges nécessaires à sa validation. Le projet a été accepté et
+se trouve actuellement en cours de mise en œuvre, avec l’acquisition des
+jeux auprès du fournisseur Decitre.</p></div>
+</details>
+</div></div></div>
+</article><article class="content-card project-card pedagame-card variant-hero">
+<div class="card-head"><h3 class="card-title">Jeu de société pédagogique — Équité, Égalité &amp; Diversité au travail</h3></div>
+<div class="card-body">
+<div class="pedagame-layout">
+<div class="pedagame-content">
+<div class="pedagame-hero">
+<div class="pedagame-icon">🧩</div>
+<p class="pedagame-meta-line">2025 · Pédagogie · iaelyon</p>
+<h3 class="pedagame-hero-title">Jeu de société pédagogique — Équité, Égalité &amp; Diversité au travail</h3>
+</div>
+<details class="pedagame-toggle">
+<summary><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></summary>
+<div class="pedagame-toggle-content"><p>J’ai conçu un jeu de société pédagogique à destination des
+étudiants, destiné à aborder, de manière ludique et interactive, les
+enjeux d’équité, d’égalité et de diversité au travail. Pensé comme un
+support pédagogique complémentaire, ce dispositif permet de diversifier
+les modalités d’apprentissage en classe et de sortir des formats
+d’enseignement plus classiques.</p><p>Le jeu se déroule en groupes de trois à cinq participants et s’appuie
+sur un plateau ainsi que sur différentes catégories de cartes (« Débat
+», « Action », « Question/Réponse », « Bonus », « Malus » et « Malice
+»). Un système de jetons matérialise plusieurs ressources (temps,
+effort, énergie) que les joueurs doivent gérer tout au long de la
+partie. Leur progression dépend des réponses apportées, des arguments
+formulés et des choix opérés, notamment entre logique de coopération et
+logique de compétition.</p><p>Au-delà de sa dimension ludique, ce jeu a pour objectif de susciter
+des échanges, des prises de position et des discussions autour de
+situations concrètes issues du monde du travail. Il vise ainsi à
+développer chez les étudiants la réflexion critique, la capacité
+d’argumentation et l’aptitude à débattre collectivement des enjeux
+sociaux à l’œuvre dans les organisations.</p><p>J’ai présenté ce projet le 10 avril 2025 dans le cadre du concours
+J’M Entreprendre organisé par l’Université Jean Moulin Lyon 3, où il a
+été distingué par l’obtention du deuxième prix. Cette reconnaissance a
+notamment souligné la pertinence du dispositif, son caractère innovant
+et son intérêt pédagogique. <a href="https://iae.univ-lyon3.fr/concours-jm-entreprendre-2025-2-projets-iaelyon-primes">(Lien
+vers les lauréats du concours J’M Entreprendre).</a></p></div>
+</details>
+</div>
+</div>
+</div>
+</article><article class="content-card project-card agrh-card variant-hero">
+<div class="card-head"><h3 class="card-title">Évaluation de communications</h3></div>
+<div class="card-body">
+<div class="agrh-layout">
+<div class="agrh-content">
+<div class="agrh-hero">
+<div class="agrh-icon">📝</div>
+<p class="agrh-meta-line">2021–2023 · AGRH</p>
+<h3 class="agrh-hero-title">Évaluation de communications</h3>
+</div>
+<details class="agrh-toggle">
+<summary><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></summary>
+<div class="agrh-toggle-content"><p>Ces dernières années, j’ai pris part à l’évaluation de
+communications soumises au Congrès de l’AGRH. Cette activité m’a conduit
+à examiner des propositions à partir des critères scientifiques définis
+par le comité du congrès, tels que la clarté de la problématique, la
+solidité du cadre théorique et la pertinence de la méthodologie
+mobilisée.</p><p>Ce travail d’évaluation s'inscrit dans une démarche de relecture constructive, consistant à apprécier la qualité scientifique des communications proposées tout en formulant, lorsque cela est nécessaire, des observations argumentées susceptibles d’aider les auteurs à renforcer leur texte. Cette expérience m’a permis d’approfondir ma compréhension des exigences de l’évaluation par les pairs et m’a permis de contribuer, à mon niveau, à la dynamique de la communauté scientifique en gestion des ressources humaines.</p></div>
+</details>
+</div>
+</div>
+</div>
+</article><article class="content-card project-card prisme-card variant-hero">
+<div class="card-head"><h3 class="card-title">Comité d'organisation — Conférence PRISME 2022</h3></div>
+<div class="card-body">
+<div class="prisme-layout">
+<div class="prisme-content">
+<div class="prisme-hero">
+<div class="prisme-icon">🗂️</div>
+<p class="prisme-meta-line">Décembre 2022 · Hammamet</p>
+<h3 class="prisme-hero-title">Comité d'organisation — Conférence PRISME 2022</h3>
+</div>
+<details class="prisme-toggle">
+<summary><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></summary>
+<div class="prisme-toggle-content"><p>J’ai participé à l’organisation scientifique et logistique de cet
+événement réunissant chercheurs et doctorants. Mon implication a porté à
+la fois sur sa préparation en amont, sur la coordination des différents
+intervenants et sur le bon déroulement des activités le jour de
+l’événement.</p><p>Cette expérience m’a permis de saisir concrètement les exigences
+organisationnelles propres à la mise en place d’une manifestation
+scientifique, mais aussi l’importance du travail collectif, de
+l’anticipation et de la coordination entre les différents acteurs
+mobilisés.</p><p><a href="https://drive.google.com/file/d/1Chooy2WSMTDmv4PzpA3mUAaM1YiPBbcS/view?usp=sharing">(Lien
+vers le programme de la conférence).</a></p></div>
+</details>
+</div>
+</div>
+</div>
+</article></div>
+</section>
+<section class="section-panel" id="fit">
+<div class="section-head"><div><h2>Projet et adéquation avec le poste</h2></div></div>
+<div class="section-intro"><p>Ma candidature au poste de Maître de conférences à L’IAE Tours s’inscrit dans la continuité de mon parcours en gestion des ressources humaines. Mes activités d’enseignement (en Licence et en Master) ainsi que mes travaux de recherche, me semblent en adéquation avec plusieurs des attentes exprimées dans la fiche de poste. Dans la perspective d'une éventuelle intégration au sein de votre établissement, je présente ci-dessous les contributions que je suis en mesure d'apporter aux missions d’enseignement, à la dynamique scientifique de VALLOREM, ainsi qu’à la vie collective de l’établissement.</p></div>
+<article class="content-card pedaproject-card" id="pedagogical-project">
+<div class="card-head"><h3 class="card-title">Projet pédagogique</h3></div>
+<div class="card-body">
+<div class="pedaproject-shell">
+<div class="pedaproject-content">
+<div class="pedaproject-hero">
+
+<h3 class="pedaproject-title">Projet pédagogique</h3>
+</div>
+<details class="pedaproject-toggle">
+<summary><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></summary>
+<div class="pedaproject-toggle-content"><p>Mon projet pédagogique correspond aux attentes de ce poste à l’IAE Tours. La fiche de poste met en avant un besoin important en gestion des ressources humaines, en licence comme en master, auprès de publics variés en formation initiale, en apprentissage et en formation continue. Elle insiste aussi sur l’importance de s’investir dans des formations professionnalisantes, d’assurer le suivi des étudiants et des apprentis, de développer des cours en français et en anglais, ainsi que de proposer des pratiques pédagogiques innovantes, y compris en format hybride ou à distance. Cette vision du poste correspond à ma manière de voir le métier d’enseignant-chercheur.</p><p>Mon expérience récente d’ATER à l’iaelyon School of Management, à cet égard, représente un atout. J’ai eu l’opportunité d’assurer des cours magistraux et des travaux dirigés, aussi bien en Licence qu’en Master, auprès de publics hétérogènes, en formation initiale et en alternance. J’ai notamment assuré des enseignements en GRH, en sociologie du travail, en sociologie générale, ainsi que dans le cours « Comprendre les individus et les organisations ». J’ai aussi encadré des mémoires de Master 1 et de Master 2, suivi des stages de fin de Licence et participé à plusieurs soutenances. Ces expériences m’ont permis de développer une pédagogie fondée sur la clarté, l’accompagnement des étudiants et le lien entre la théorie et la pratique.</p><p>Mon parcours me permet d’enseigner les fondamentaux de la gestion des ressources humaines. Je peux aussi intervenir dans des enseignements plus généraux en management, en comportement organisationnel ou en méthodologie. Ce parcours me semble aussi en accord avec certaines formations proposées à l’IAE Tours, notamment le Master Gestion des Ressources Humaines et Inclusion, le Master 2 Executive Management Stratégique des Ressources Humaines, ainsi que le DU Manager Inclusif &amp; QVCT.</p><p>Dans mes enseignements, je privilégie des méthodes simples, concrètes et participatives. J’utilise par exemple des études de cas, des quiz interactifs, des débats, des travaux de groupe, des simulations, des présentations orales et des jeux éducatifs. Mon objectif est de rendre les notions claires, de faciliter leur compréhension progressive et d’aider les étudiants à les utiliser dans l’analyse de situations réelles. Cette manière d’enseigner correspond, selon moi, à une formation en gestion qui doit à la fois transmettre des connaissances solides et rester proche du terrain. Elle s’inscrit aussi dans la continuité des outils que j’utilise déjà, comme Wooclap, Moodle et, plus récemment, un site web pédagogique qui regroupe des études de cas, des quiz, des supports interactifs et des ressources multimédias en GRH.</p><p>Plus largement, je suis attentif à la mise en place de pédagogies innovantes qui favorisent la participation et la réussite des étudiants. Je suis aussi sensible à l’intégration, dans les enseignements, de sujets actuels comme la responsabilité sociale des organisations, les transformations du travail et les enjeux de transition écologique, dans une approche concrète, ouverte et adaptée aux réalités des organisations.</p><p>L’encadrement des étudiants constitue à mes yeux une dimension centrale du poste. Le suivi des projets tutorés, des stages, des apprentis, les visites en entreprise, l’accompagnement à la conduite et à la planification des projets ainsi que la participation aux soutenances correspondent pleinement à ma conception du métier. J’attache une importance particulière à cette dimension de suivi, qui prolonge le travail réalisé en cours et participe directement à la progression, à l’autonomie et à la professionnalisation des étudiants.</p><p>Enfin, je me reconnais pleinement dans la dimension collective du poste. Le suivi des apprentis, des stagiaires et des étudiants en formation continue, l’encadrement des mémoires et des projets, la participation aux événements de promotion de l’IAE, aux processus de sélection des étudiants, ainsi que l’investissement dans l’organisation des formations font pleinement partie du métier. Je serais donc ravi de m’impliquer durablement dans la vie pédagogique et institutionnelle de l’IAE Tours, y compris à travers des responsabilités de formation ou des missions transversales mentionnées dans la fiche de poste.</p></div>
+</details>
+</div>
+</div>
+</div>
+</article><article class="content-card researchproject-card" id="research-project">
+<div class="card-head"><h3 class="card-title">Projet de recherche</h3></div>
+<div class="card-body">
+<div class="researchproject-shell">
+<div class="researchproject-content">
+<div class="researchproject-hero">
+<h3 class="researchproject-title">Projet de recherche</h3>
+</div>
+<details class="researchproject-toggle">
+<summary><span>Afficher</span><span aria-hidden="true" class="toggle-icon"></span></summary>
+<div class="researchproject-toggle-content"><p>Dans les années à venir, je souhaite continuer à valoriser les résultats de ma thèse sur l’influence ambivalente du divertissement au travail sur le bien-être des employés, à travers plusieurs publications en gestion des ressources humaines et en management. Un premier axe de recherche prolongera directement le cœur de ma thèse, en examinant l’ambivalence du divertissement au travail sur le bien-être des employés. Un deuxième axe portera davantage sur ses effets négatifs, en s’appuyant notamment sur les apports des Critical Management Studies. Un troisième axe s’intéressera au lien entre divertissement au travail et reconnaissance, un sujet encore peu étudié mais qui me semble très intéressant. D’autres prolongements pourront aussi être développés autour de thèmes comme l’engagement, le capital psychologique, la marque employeur ou encore l’évolution des pratiques de gestion des ressources humaines.</p><p>Ces travaux me semblent pouvoir s’inscrire de manière cohérente dans le laboratoire VALLOREM, en particulier dans l’axe « Management des Hommes et des Projets », et plus précisément dans les recherches sur l’inclusion au travail. Mon positionnement en GRH m’amène en effet à m’intéresser aux effets concrets des pratiques de gestion sur les salariés, à leur expérience du travail, à leur bien-être, ainsi qu’aux conditions dans lesquelles certaines politiques ou certains dispositifs peuvent soutenir, ou au contraire freiner, l’inclusion dans les organisations.</p><p>En parallèle de mes travaux sur le bien-être au travail, je souhaite développer un nouvel axe de recherche consacré aux expériences d’inclusion, de reconnaissance et de mise à l’écart vécues par les personnes LGBT+, en raison de leur orientation sexuelle ou de leur identité de genre. Je m’intéresse en particulier à ces questions dans des contextes sociaux et culturels encore peu étudiés par la recherche, notamment dans certains pays arabes, où je dispose d’un terrain que je souhaiterais mobiliser.</p><p>Je souhaite aussi inscrire mon activité dans une dynamique collective, en participant aux séminaires, aux projets et aux événements scientifiques du laboratoire, mais aussi aux activités de la chaire. La dimension SAPS, le développement de partenariats et la diffusion des travaux auprès de publics non académiques me paraissent particulièrement intéressants, car ils permettent de relier la recherche, son utilité sociale et les échanges avec les acteurs du territoire. En effet, je suis particulièrement sensible à la valorisation des travaux de recherche auprès de publics situés au-delà de la seule communauté académique. Dans cette perspective, je souhaite poursuivre mes efforts de diffusion scientifique à travers des publications de vulgarisation sur des plateformes telles que The Conversation ou Welcome to the Jungle, mais aussi via des formats plus accessibles comme les capsules vidéo.</p><p>Enfin, je souhaite développer des collaborations avec les chercheurs du laboratoire VALLOREM et avec d’autres équipes, en France et à l’international, qui travaillent sur le travail, l’inclusion, la santé ou les transformations des pratiques de gestion. À moyen terme, j’aimerais aussi contribuer à des projets collectifs et, lorsque cela sera possible, à des réponses à appels à projets sur ces thèmes.</p></div>
+</details>
+</div>
+</div>
+</div>
+</article>
+</section>
+<div class="footer-note">Document HTML autonome · usage local privé</div>
+</main>
+</div>
+<script>
+document.querySelectorAll('.action-btn.print').forEach(btn=>{
+  btn.addEventListener('click', ()=>window.print());
+});
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    const id = entry.target.getAttribute('id');
+    const link = document.querySelector(`.nav-link[href="#${id}"]`);
+    if(!link) return;
+    if(entry.isIntersecting){
+      document.querySelectorAll('.nav-link').forEach(a=>a.classList.remove('active'));
+      link.classList.add('active');
+    }
+  });
+},{rootMargin: "-20% 0px -65% 0px", threshold: 0.15});
+document.querySelectorAll('.section-panel[id]').forEach(sec=>observer.observe(sec));
+</script>
+<script>
+(function () {
+  const links = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+  const sections = links
+    .map(link => {
+      const id = link.getAttribute('href');
+      const section = document.querySelector(id);
+      return section ? { link, section } : null;
+    })
+    .filter(Boolean);
+
+  function updateActiveNav() {
+    const y = window.scrollY + window.innerHeight * 0.22;
+    let current = sections[0];
+    for (const item of sections) {
+      if (item.section.offsetTop <= y) current = item;
+    }
+    links.forEach(l => l.classList.remove('active'));
+    if (current) current.link.classList.add('active');
+  }
+
+  window.addEventListener('scroll', updateActiveNav, { passive: true });
+  window.addEventListener('resize', updateActiveNav);
+  window.addEventListener('load', updateActiveNav);
+  updateActiveNav();
+})();
+</script>
+</body>
+</html>
